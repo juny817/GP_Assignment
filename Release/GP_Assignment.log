@@ -1,0 +1,79 @@
+﻿  ArrowCursor.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Sprite.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Button.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Text.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  CircleSprite.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Sprite.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Cursor.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Sprite.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Game.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Game.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  GameObject.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Sprite.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Graphics.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Graphics.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Level1Data.cpp
+E:\Visual_Studio_Projects\GP_Assignment\DataTypes.h(3,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  MainMenuData.cpp
+E:\Visual_Studio_Projects\GP_Assignment\DataTypes.h(3,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Program.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Game.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Input.cpp
+  C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\um\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+E:\Visual_Studio_Projects\GP_Assignment\Game.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Label.cpp
+  Level1.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Text.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  main.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Game.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  MainMenu.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Text.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  MainMenuUI.cpp
+E:\Visual_Studio_Projects\GP_Assignment\DataTypes.h(3,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Player.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Game.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Scene.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Text.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  SoundManager.cpp
+E:\Visual_Studio_Projects\GP_Assignment\SoundManager.h(2,10): fatal  error C1083: Cannot open include file: 'fmod.hpp': No such file or directory
+  Sprite.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Sprite.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Compiling...
+  SquareSprite.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Sprite.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Text.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Text.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Texture.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Texture.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  Timer.cpp
+  GameWnd.cpp
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(19,13): error C2664: 'int MessageBoxW(HWND,LPCWSTR,LPCWSTR,UINT)': cannot convert argument 2 from 'const char [56]' to 'LPCWSTR'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(19,30): message : Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or parenthesized function-style cast
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\um\winuser.h(9161,1): message : see declaration of 'MessageBoxW'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(19,13): message : while trying to match the argument list '(int, const char [56], const char [6], long)'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(25,13): error C2664: 'int MessageBoxW(HWND,LPCWSTR,LPCWSTR,UINT)': cannot convert argument 2 from 'const char [48]' to 'LPCWSTR'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(25,30): message : Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or parenthesized function-style cast
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\um\winuser.h(9161,1): message : see declaration of 'MessageBoxW'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(25,13): message : while trying to match the argument list '(int, const char [48], const char [6], long)'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(29,13): error C2664: 'int MessageBoxW(HWND,LPCWSTR,LPCWSTR,UINT)': cannot convert argument 2 from 'const char [48]' to 'LPCWSTR'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(29,30): message : Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or parenthesized function-style cast
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\um\winuser.h(9161,1): message : see declaration of 'MessageBoxW'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(29,13): message : while trying to match the argument list '(int, const char [48], const char [6], long)'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(33,9): error C2664: 'BOOL SetConsoleTitleW(LPCWSTR)': cannot convert argument 1 from 'const char [14]' to 'LPCWSTR'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(33,25): message : Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or parenthesized function-style cast
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\um\consoleapi2.h(481,1): message : see declaration of 'SetConsoleTitleW'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(33,9): message : while trying to match the argument list '(const char [14])'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(59,34): error C2440: '=': cannot convert from 'const char [5]' to 'LPCWSTR'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(59,34): message : Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or parenthesized function-style cast
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(70,22): error C2664: 'HWND CreateWindowExW(DWORD,LPCWSTR,LPCWSTR,DWORD,int,int,int,int,HWND,HMENU,HINSTANCE,LPVOID)': cannot convert argument 3 from 'const char [10]' to 'LPCWSTR'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(71,44): message : Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or parenthesized function-style cast
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\um\winuser.h(4433,1): message : see declaration of 'CreateWindowExW'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(70,22): message : while trying to match the argument list '(int, LPCWSTR, const char [10], long, const int, const int, int, int, int, int, HINSTANCE, int)'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(79,22): error C2664: 'HWND CreateWindowExW(DWORD,LPCWSTR,LPCWSTR,DWORD,int,int,int,int,HWND,HMENU,HINSTANCE,LPVOID)': cannot convert argument 3 from 'const char [10]' to 'LPCWSTR'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(82,17): message : Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or parenthesized function-style cast
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\um\winuser.h(4433,1): message : see declaration of 'CreateWindowExW'
+E:\Visual_Studio_Projects\GP_Assignment\GameWnd.cpp(79,22): message : while trying to match the argument list '(int, LPCWSTR, const char [10], unsigned long, int, int, int, int, int, int, HINSTANCE, int)'
+  UI.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Graphics.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory
+  UIComponent.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Text.h(2,10): fatal  error C1083: Cannot open include file: 'd3dx9.h': No such file or directory

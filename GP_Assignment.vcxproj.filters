@@ -1,0 +1,228 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="System">
+      <UniqueIdentifier>{733deed0-a09a-45ab-9ace-973ec2a132a1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game">
+      <UniqueIdentifier>{26c97503-0dfa-4c74-a3ed-c86d2d36c83c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Scenes">
+      <UniqueIdentifier>{9d95b9a9-0b82-4a0f-b372-4e1b2133525e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\GameObjects">
+      <UniqueIdentifier>{0e06cba4-6cb3-4941-8185-a00cf544684d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\GameObjects\Sprites">
+      <UniqueIdentifier>{a70e7801-8bef-442e-abbb-7313764edba2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\GameObjects\Entities">
+      <UniqueIdentifier>{8670cd79-037b-46a5-a2c8-292aefb459e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Sound">
+      <UniqueIdentifier>{f91d9b56-14ea-4fe9-a08b-d803d0e68984}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\UI">
+      <UniqueIdentifier>{2961aef9-fb3f-4666-a01e-6c3ef2a3cd0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\UI\Componenets">
+      <UniqueIdentifier>{81fcb74b-4335-4203-aecf-adcac2d8d9fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\UI\SceneUI">
+      <UniqueIdentifier>{b58e5384-cca1-4b0e-ae8c-cb31e258b0c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Data">
+      <UniqueIdentifier>{36e49925-6aa3-4ba7-8408-77af59d7280e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Cursor">
+      <UniqueIdentifier>{9a129aff-bff5-4ad4-b576-2751a14e37b1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Timer.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Graphics.cpp">
+      <Filter>System</Filter>
+    </ClCompile>
+    <ClCompile Include="GameWnd.cpp">
+      <Filter>System</Filter>
+    </ClCompile>
+    <ClCompile Include="Program.cpp">
+      <Filter>System</Filter>
+    </ClCompile>
+    <ClCompile Include="Game.cpp">
+      <Filter>System</Filter>
+    </ClCompile>
+    <ClCompile Include="Input.cpp">
+      <Filter>System</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene.cpp">
+      <Filter>Game\Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="MainMenu.cpp">
+      <Filter>Game\Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Level1.cpp">
+      <Filter>Game\Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject.cpp">
+      <Filter>Game\GameObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Texture.cpp">
+      <Filter>Game\GameObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Sprite.cpp">
+      <Filter>Game\GameObjects\Sprites</Filter>
+    </ClCompile>
+    <ClCompile Include="SquareSprite.cpp">
+      <Filter>Game\GameObjects\Sprites</Filter>
+    </ClCompile>
+    <ClCompile Include="CircleSprite.cpp">
+      <Filter>Game\GameObjects\Sprites</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>Game\GameObjects\Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundManager.cpp">
+      <Filter>Game\Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="UI.cpp">
+      <Filter>Game\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="MainMenuUI.cpp">
+      <Filter>Game\UI\SceneUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Label.cpp">
+      <Filter>Game\UI\Componenets</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Game\UI\Componenets</Filter>
+    </ClCompile>
+    <ClCompile Include="Level1Data.cpp">
+      <Filter>Game\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Text.cpp">
+      <Filter>Game\UI\Componenets</Filter>
+    </ClCompile>
+    <ClCompile Include="UIComponent.cpp">
+      <Filter>Game\UI\Componenets</Filter>
+    </ClCompile>
+    <ClCompile Include="MainMenuData.cpp">
+      <Filter>Game\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Cursor.cpp">
+      <Filter>Game\Cursor</Filter>
+    </ClCompile>
+    <ClCompile Include="ArrowCursor.cpp">
+      <Filter>Game\Cursor</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Timer.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Graphics.h">
+      <Filter>System</Filter>
+    </ClInclude>
+    <ClInclude Include="GameWnd.h">
+      <Filter>System</Filter>
+    </ClInclude>
+    <ClInclude Include="Program.h">
+      <Filter>System</Filter>
+    </ClInclude>
+    <ClInclude Include="Input.h">
+      <Filter>System</Filter>
+    </ClInclude>
+    <ClInclude Include="Game.h">
+      <Filter>System</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene.h">
+      <Filter>Game\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="MainMenu.h">
+      <Filter>Game\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Level1.h">
+      <Filter>Game\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject.h">
+      <Filter>Game\GameObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Texture.h">
+      <Filter>Game\GameObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Sprite.h">
+      <Filter>Game\GameObjects\Sprites</Filter>
+    </ClInclude>
+    <ClInclude Include="SquareSprite.h">
+      <Filter>Game\GameObjects\Sprites</Filter>
+    </ClInclude>
+    <ClInclude Include="CircleSprite.h">
+      <Filter>Game\GameObjects\Sprites</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>Game\GameObjects\Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundManager.h">
+      <Filter>Game\Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="UI.h">
+      <Filter>Game\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="MainMenuUI.h">
+      <Filter>Game\UI\SceneUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Label.h">
+      <Filter>Game\UI\Componenets</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Game\UI\Componenets</Filter>
+    </ClInclude>
+    <ClInclude Include="DataTypes.h">
+      <Filter>Game\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Level1Data.h">
+      <Filter>Game\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Text.h">
+      <Filter>Game\UI\Componenets</Filter>
+    </ClInclude>
+    <ClInclude Include="UIComponent.h">
+      <Filter>Game\UI\Componenets</Filter>
+    </ClInclude>
+    <ClInclude Include="MainMenuData.h">
+      <Filter>Game\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Cursor.h">
+      <Filter>Game\Cursor</Filter>
+    </ClInclude>
+    <ClInclude Include="ArrowCursor.h">
+      <Filter>Game\Cursor</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="fmod.dll">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="fmodL.dll">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="ClassDiagram.cd" />
+  </ItemGroup>
+</Project>

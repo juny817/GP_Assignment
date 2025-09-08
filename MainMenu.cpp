@@ -1,0 +1,47 @@
+#include "MainMenu.h"
+#include "Game.h"
+#include "Input.h"
+#include "GameObject.h"
+#include "SquareSprite.h"
+#include "Cursor.h"
+#include "UIComponent.h"
+#include "UI.h"
+#include "Texture.h"
+
+void MainMenu::Init() {
+    backGround = std::make_unique<SquareSprite>(
+        std::make_shared<Texture>("Assets/mainMenuBG.jpg", 2048, 1024),
+        D3DXVECTOR2{ 0, 0 },
+        D3DXVECTOR2{ 1, 1 },
+        D3DXVECTOR2{ 512, 512 },
+        RECT{ 500, 100, 1800, 900 },
+        D3DCOLOR_ARGB(255, 255, 255, 255),
+        0, true, 0, 1, 1, 1, 1, 1, 1
+    );
+    backGround->Load();
+	ui->Init();
+}
+
+void MainMenu::Update(int framesToUpdate) {
+    for (int i = 0; i < framesToUpdate; i++) {
+        Game::AddGlobalFrame();
+    }
+    auto components = ui->GetUIComponents();
+    if (components)
+    {
+        Game::GetCursor()->Logic(components, ui->GetUIComponentCount());
+    }
+}
+
+
+std::unique_ptr<GameObject>* MainMenu::GetGameObjects() {
+    return gameObjects.data();
+}
+
+size_t MainMenu::GetGameObjectsCount() const {
+    return SIZE;
+}
+
+UI* MainMenu::GetUI() {
+    return ui.get();
+}
