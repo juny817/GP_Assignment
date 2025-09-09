@@ -9,7 +9,7 @@ void Timer::Init(int fps)
 
 	requestedFPS = fps;
 
-	intervalsPerFrame = (float)(timerFreq.QuadPart / requestedFPS);
+	intervalsPerFrame = (double)(timerFreq.QuadPart / requestedFPS);
 }
 
 int Timer::FramesToUpdate()
@@ -17,10 +17,10 @@ int Timer::FramesToUpdate()
 	int framesToUpdate = 0;
 	QueryPerformanceCounter(&timeNow);
 
-	intervalsSinceLastUpdate = (float)timeNow.QuadPart - (float)timePrevious.QuadPart;
+	intervalsSinceLastUpdate = (double)timeNow.QuadPart - (double)timePrevious.QuadPart;
 
 	framesToUpdate = (int)(intervalsSinceLastUpdate / intervalsPerFrame);
-
+	deltaTime = (timeNow.QuadPart - timePrevious.QuadPart) / (double)timerFreq.QuadPart;
 	if (framesToUpdate != 0) {
 		QueryPerformanceCounter(&timePrevious);
 	}
@@ -32,6 +32,12 @@ void Timer::SetFPS(int fps)
 {
 	if (fps > 0) {
 		requestedFPS = fps;
-		intervalsPerFrame = static_cast<float>(timerFreq.QuadPart) / requestedFPS;
+		intervalsPerFrame = static_cast<double>(timerFreq.QuadPart) / requestedFPS;
 	}
+}
+
+
+float Timer::GetDeltaTime()
+{
+	return deltaTime;
 }

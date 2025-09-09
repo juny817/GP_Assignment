@@ -1,19 +1,29 @@
 #include "Game.h"
 #include "Timer.h"
+
 #include "Scene.h"
 #include "MainMenu.h"
 #include "Level1.h"
+#include "Game2.h"
+
 #include "SoundManager.h"
+
 #include "GameObject.h"
 #include "Player.h"
+#include "Environment.h"
+#include "InteractableObject.h"
+
 #include "DataTypes.h"
+
 #include "Sprite.h"
 #include "CircleSprite.h"
 #include "SquareSprite.h"
 #include "Texture.h"
+
 #include "UIComponent.h"
 #include "Label.h"
 #include "Button.h"
+
 #include "Input.h"
 #include "Cursor.h"
 #include "ArrowCursor.h"
@@ -58,8 +68,9 @@ namespace {
         Game::FrameDirection dir = (data.renderType == GameObjectData::RenderType::Horizontal)
             ? Game::FrameDirection::Horizontal : Game::FrameDirection::Vertical;
 
-        RECT rect = Game::CalcFrameRect(data.currentFrame, data.ttlCol, data.ttlRow,
-            data.textureWidth, data.textureHeight, dir);
+        RECT rect = data.calcRenderRect ? Game::CalcFrameRect(data.currentFrame, data.ttlCol, data.ttlRow,
+            data.textureWidth, data.textureHeight, dir) : data.renderRect;
+        
         D3DXVECTOR2 center = (data.calcCenter) ? Game::CalcRectCenter(rect) : data.center;
 
         if (data.spriteType == GameObjectData::SpriteType::Circle) {
@@ -77,6 +88,7 @@ namespace {
                 data.currentFrame, data.ttlFrames, data.ttlRow, data.ttlCol,
                 data.zOrder, data.framesPerStep, data.usedFrames
             );
+            
         }
     }
 
@@ -109,6 +121,11 @@ namespace {
                     RequestChangeState(Game::GameState::Level1);
                     });
                 break;
+            case UIComponentData::ButtonEvent::Game2:
+                button->SetAction([]() {
+                    RequestChangeState(Game::GameState::Game2);
+                    });
+                break;
             case UIComponentData::ButtonEvent::Quit:
                 button->SetAction([]() {
                     PostMessage(GameWnd::GetHWnd(), WM_CLOSE, 0, 0);
@@ -126,6 +143,7 @@ namespace Game {
     bool InitGame() {
         RegisterScene(GameState::MainMenu, []() { return std::make_unique<MainMenu>(); });
         RegisterScene(GameState::Level1, []() { return std::make_unique<Level1>(); });
+        RegisterScene(GameState::Game2, []() { return std::make_unique<Game2>(); });
 
         sceneStack.push(std::make_unique<MainMenu>());
         sceneStack.top()->Init();
@@ -240,7 +258,19 @@ namespace Game {
     std::unique_ptr<GameObject> CreateGameObject(const GameObjectData& data) {
         auto sprite = CreateSprite(data);
         if (!sprite) return nullptr;
-
+        sprite->SetFrameDir((data.renderType == GameObjectData::RenderType::Horizontal) ? FrameDirection::Horizontal : FrameDirection::Vertical);
+        
+        if (data.calcCollisionRect)
+        {
+            sprite->SetFrameWidth(data.renderRect.right - data.renderRect.left);
+            sprite->SetFrameHeight(data.renderRect.bottom - data.renderRect.top);
+        }
+        else
+        {
+            sprite->SetFrameWidth(data.collisionRect.right - data.collisionRect.left);
+            sprite->SetFrameHeight(data.collisionRect.bottom - data.collisionRect.top);
+        }
+        
         std::unique_ptr<GameObject> obj = nullptr;
 
         switch (data.type)
@@ -248,6 +278,14 @@ namespace Game {
         case GameObjectData::Type::Player:
             obj = std::make_unique<Player>(sprite, data.active);
             break;
+        case GameObjectData::Type::Environment:
+            obj = std::make_unique<Environment>(sprite, data.active);
+            break;
+        case GameObjectData::Type::Interactable:
+            obj = std::make_unique<InteractableObject>(sprite, data.active);
+            break;
+        default:
+            obj = std::make_unique<Environment>(sprite, data.active);
         }
 
         if (obj) obj->Load();
@@ -271,9 +309,21 @@ namespace Game {
             auto sprite = CreateButtonSprite(data);
             if (!sprite) return nullptr;
             sprite->Load();
+            if (data.calcCollisionRect)
+            {
+                sprite->SetFrameWidth(data.spriteRect.right - data.spriteRect.left);
+                sprite->SetFrameHeight(data.spriteRect.bottom - data.spriteRect.top);
+
+            }
+            else
+            {
+                sprite->SetFrameWidth(data.collisionRect.right - data.collisionRect.left);
+                sprite->SetFrameHeight(data.collisionRect.bottom - data.collisionRect.top);
+            }
             std::unique_ptr<Button> buttonObj = std::make_unique<Button>(std::move(sprite), std::move(text), data.active);
             SetButtonAction(buttonObj.get(), data.buttonEvent);
             obj = std::move(buttonObj);
+            
         }
         else
         {
@@ -292,6 +342,7 @@ namespace Game {
     Cursor* GetCursor() {
         return cursor.get();
     }
+    float GetDeltaTime() { return frameTimer.GetDeltaTime(); };
 
     // --- Setter ---
     void SetFPS(int fps) {

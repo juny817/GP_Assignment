@@ -7,6 +7,7 @@ public:
 	void Init(int fps);
 	int FramesToUpdate();
 	void SetFPS(int fps);
+	float GetDeltaTime();
 private:
 	LARGE_INTEGER timerFreq;
 	LARGE_INTEGER timeNow;
@@ -14,5 +15,5 @@ private:
 	int requestedFPS;
 	float intervalsPerFrame;
 	float intervalsSinceLastUpdate;
-
+	float deltaTime;
 };

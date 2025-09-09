@@ -27,7 +27,9 @@ UIComponentData mainMenuUIData[MAINMENU_UI_COUNT] = {
         0.0f,
         true,
         1,
-        UIComponentData::ButtonEvent::Level1
+        UIComponentData::ButtonEvent::Level1,
+        true,
+        {}
     },
 
     // button 2: Game 2
@@ -39,7 +41,9 @@ UIComponentData mainMenuUIData[MAINMENU_UI_COUNT] = {
         200, 50, true,
         {0, 0, 200, 50}, "Assets/whiteBg.png",
         {548.0f, 354.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
-        UIComponentData::ButtonEvent::Level1
+        UIComponentData::ButtonEvent::Game2,
+        true,
+        {}
     },
 
     // button 3: Quit
@@ -50,6 +54,8 @@ UIComponentData mainMenuUIData[MAINMENU_UI_COUNT] = {
         200, 50, true,
         {0, 0, 200, 50}, "Assets/whiteBg.png",
         {548.0f, 454.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
-        UIComponentData::ButtonEvent::Quit
+        UIComponentData::ButtonEvent::Quit,
+        true,
+        {}
     }
 };

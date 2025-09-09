@@ -78,16 +78,6 @@ void Player::Update() {
     }
 
     GetSprite()->Update();
-
-    /*D3DXMatrixTransformation2D(
-        &GetSprite()->GetScaleMatrix(),
-        nullptr,
-        0.0f,
-        &GetSprite()->GetScale(),
-        &GetSprite()->GetCenter(),
-        GetSprite()->GetRotation(),
-        &GetSprite()->GetPosition()
-    );*/
 }
 
 // --- Force ---
@@ -122,6 +112,6 @@ void Player::SetRotationSpeed(int rs) { rotationSpeed = rs; }
 int Player::GetAngle() const { return angle; }
 void Player::SetAngle(int a) { angle = a; }
 
-//// --- Animation State ---
+// --- Animation State ---
 Game::AnimationState Player::GetState() const { return state; }
 void Player::SetState(Game::AnimationState s) { state = s; }

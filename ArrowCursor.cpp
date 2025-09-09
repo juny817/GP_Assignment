@@ -20,6 +20,8 @@ void ArrowCursor::Logic(std::unique_ptr<UIComponent>* components, size_t count) 
 			if (auto btn = dynamic_cast<Button*>(component.get()))
 			{
 				auto sprite = btn->getSprite();
+				if (this->sprite.get() == sprite) continue;
+
 				if (this->sprite->CollisionDetector(*sprite))
 				{
 					sprite->SetColor(D3DCOLOR_ARGB(155, 255, 255, 255));

@@ -5,7 +5,7 @@
 #include "Texture.h"
 
 //class Texture;
-class Sprite{
+class Sprite {
 public:
     Sprite(
         std::shared_ptr<Texture> texture,
@@ -92,6 +92,10 @@ public:
 
     int GetUsedFrames() const;
     void SetUsedFrames(int f);
+
+    // --- Frame Dir ---
+    Game::FrameDirection GetFrameDir() const;
+    void SetFrameDir(Game::FrameDirection d);
 private:
 	std::shared_ptr<Texture> texture = {};
 	D3DXVECTOR2 position = {};
@@ -113,4 +117,5 @@ private:
     int zOrder = {};
     int framesPerStep = {};
     int usedFrames = {};
+    Game::FrameDirection dir = {};
 };

@@ -12,9 +12,9 @@ void MainMenu::Init() {
     backGround = std::make_unique<SquareSprite>(
         std::make_shared<Texture>("Assets/mainMenuBG.jpg", 2048, 1024),
         D3DXVECTOR2{ 0, 0 },
-        D3DXVECTOR2{ 1, 1 },
-        D3DXVECTOR2{ 512, 512 },
-        RECT{ 500, 100, 1800, 900 },
+        D3DXVECTOR2{ 0.65, 0.75 },
+        D3DXVECTOR2{ 0, 0 },
+        RECT{ 0, 0, 2048, 1024 },
         D3DCOLOR_ARGB(255, 255, 255, 255),
         0, true, 0, 1, 1, 1, 1, 1, 1
     );
@@ -25,11 +25,12 @@ void MainMenu::Init() {
 void MainMenu::Update(int framesToUpdate) {
     for (int i = 0; i < framesToUpdate; i++) {
         Game::AddGlobalFrame();
-    }
-    auto components = ui->GetUIComponents();
-    if (components)
-    {
-        Game::GetCursor()->Logic(components, ui->GetUIComponentCount());
+    
+        auto components = ui->GetUIComponents();
+        if (components)
+        {
+            Game::GetCursor()->Logic(components, ui->GetUIComponentCount());
+        }
     }
 }
 

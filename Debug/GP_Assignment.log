@@ -1,15 +1,15 @@
-﻿  ArrowCursor.cpp
+﻿  Game.cpp
   C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-  Button.cpp
-  CircleSprite.cpp
-E:\Visual_Studio_Projects\GP_Assignment\CircleSprite.cpp(38,37): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-E:\Visual_Studio_Projects\GP_Assignment\CircleSprite.cpp(39,39): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-E:\Visual_Studio_Projects\GP_Assignment\CircleSprite.cpp(45,36): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
-  Cursor.cpp
-  Game.cpp
-  C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(235,27): warning C4244: 'initializing': conversion from 'LONG' to 'float', possible loss of data
-E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(236,28): warning C4244: 'initializing': conversion from 'LONG' to 'float', possible loss of data
+E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(253,27): warning C4244: 'initializing': conversion from 'LONG' to 'float', possible loss of data
+E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(254,28): warning C4244: 'initializing': conversion from 'LONG' to 'float', possible loss of data
+E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(265,57): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(266,59): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(270,60): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(271,62): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(314,61): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(315,63): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(320,64): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(321,66): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.36.32532\include\xutility(265,77): warning C4244: 'argument': conversion from '_Ty' to 'float', possible loss of data
           with
           [
@@ -25,33 +25,12 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.36.3253
           [
               _Ty=std::shared_ptr<Texture>
           ]
-E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(136,18): message : see reference to function template instantiation 'std::shared_ptr<SquareSprite> std::make_shared<SquareSprite,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,RECT,D3DCOLOR,int,bool,int,int,int,int,int,int,int>(std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,RECT &&,D3DCOLOR &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
-  GameObject.cpp
-  Input.cpp
+E:\Visual_Studio_Projects\GP_Assignment\Game.cpp(154,18): message : see reference to function template instantiation 'std::shared_ptr<SquareSprite> std::make_shared<SquareSprite,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,RECT,D3DCOLOR,int,bool,int,int,int,int,int,int,int>(std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,RECT &&,D3DCOLOR &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
+  Game2.cpp
   C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-  MainMenu.cpp
+  InteractableObject.cpp
   C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.36.32532\include\memory(3465,56): warning C4244: 'argument': conversion from '_Ty' to 'float', possible loss of data
-          with
-          [
-              _Ty=int
-          ]
-E:\Visual_Studio_Projects\GP_Assignment\MainMenu.cpp(12,23): message : see reference to function template instantiation 'std::unique_ptr<SquareSprite,std::default_delete<SquareSprite>> std::make_unique<SquareSprite,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,RECT,D3DCOLOR,int,bool,int,int,int,int,int,int,int,0>(std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,RECT &&,D3DCOLOR &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
-  Player.cpp
-  C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-E:\Visual_Studio_Projects\GP_Assignment\Player.cpp(14,16): warning C4305: '=': truncation from 'double' to 'float'
-  Scene.cpp
-  SoundManager.cpp
-  Sprite.cpp
-E:\Visual_Studio_Projects\GP_Assignment\Sprite.cpp(38,36): warning C4244: '=': conversion from 'LONG' to 'float', possible loss of data
-E:\Visual_Studio_Projects\GP_Assignment\Sprite.cpp(39,38): warning C4244: '=': conversion from 'LONG' to 'float', possible loss of data
-E:\Visual_Studio_Projects\GP_Assignment\Sprite.cpp(40,45): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-E:\Visual_Studio_Projects\GP_Assignment\Sprite.cpp(41,47): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-  SquareSprite.cpp
-E:\Visual_Studio_Projects\GP_Assignment\SquareSprite.cpp(5,27): warning C4244: '=': conversion from 'const FLOAT' to 'LONG', possible loss of data
-E:\Visual_Studio_Projects\GP_Assignment\SquareSprite.cpp(6,26): warning C4244: '=': conversion from 'const FLOAT' to 'LONG', possible loss of data
-E:\Visual_Studio_Projects\GP_Assignment\SquareSprite.cpp(7,31): warning C4244: '=': conversion from 'FLOAT' to 'LONG', possible loss of data
-E:\Visual_Studio_Projects\GP_Assignment\SquareSprite.cpp(8,32): warning C4244: '=': conversion from 'FLOAT' to 'LONG', possible loss of data
-  UI.cpp
+E:\Visual_Studio_Projects\GP_Assignment\InteractableObject.cpp(24,25): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+E:\Visual_Studio_Projects\GP_Assignment\InteractableObject.cpp(51,21): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
   Generating Code...
   GP_Assignment.vcxproj -> E:\Visual_Studio_Projects\GP_Assignment\Debug\GP_Assignment.exe

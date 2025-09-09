@@ -141,9 +141,13 @@
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="CircleSprite.cpp" />
     <ClCompile Include="Cursor.cpp" />
+    <ClCompile Include="Environment.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="Game2.cpp" />
+    <ClCompile Include="Game2Data.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="Graphics.cpp" />
+    <ClCompile Include="InteractableObject.cpp" />
     <ClCompile Include="Level1Data.cpp" />
     <ClCompile Include="MainMenuData.cpp" />
     <ClCompile Include="Program.cpp" />
@@ -171,9 +175,13 @@
     <ClInclude Include="CircleSprite.h" />
     <ClInclude Include="Cursor.h" />
     <ClInclude Include="DataTypes.h" />
+    <ClInclude Include="Environment.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="Game2.h" />
+    <ClInclude Include="Game2Data.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="Graphics.h" />
+    <ClInclude Include="InteractableObject.h" />
     <ClInclude Include="MainMenuData.h" />
     <ClInclude Include="Program.h" />
     <ClInclude Include="Input.h" />

@@ -22,6 +22,7 @@ void Scene::Render() {
 			backGround->Render();
 		}
 
+		spriteBrush->SetTransform(&Graphics::GetIdentityMatrix());
 		auto ui = GetUI();
 		if (ui)
 		{

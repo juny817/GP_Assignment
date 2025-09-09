@@ -17,7 +17,8 @@ class SoundManager;
 namespace Game {
     enum class GameState {
         MainMenu,
-        Level1
+        Level1,
+        Game2
     };
 
     enum class FrameDirection {
@@ -57,6 +58,7 @@ namespace Game {
     D3DXVECTOR2 GetGravity();
     SoundManager& GetSound();
     Cursor* GetCursor();
+    float GetDeltaTime();
 
     // --- Setter ---
     void SetFPS(int fps);

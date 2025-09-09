@@ -1,6 +1,6 @@
 #include "CircleSprite.h"
 
-CircleSprite::CircleSprite (
+CircleSprite::CircleSprite(
     std::shared_ptr<Texture> texture,
     D3DXVECTOR2 position,
     D3DXVECTOR2 scale,

@@ -11,6 +11,7 @@ public:
     void RotateLeft();
     void Update() override;
     void Decelerate();
+    ~Player() override = default;
 
     // --- Force ---
     const D3DXVECTOR2& GetForce() const;

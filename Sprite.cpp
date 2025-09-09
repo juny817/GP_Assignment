@@ -1,6 +1,6 @@
 #include "Sprite.h"
 #include "Graphics.h"
-
+#include <iostream>
 
 Sprite::Sprite(
     std::shared_ptr<Texture> texture,
@@ -37,8 +37,6 @@ Sprite::Sprite(
 {
     spriteWidth = renderRect.right - renderRect.left;
     spriteHeight = renderRect.bottom - renderRect.top;
-    frameWidth = texture->GetTextureWidth() / ttlCol;
-    frameHeight = texture->GetTextureHeight() / ttlRow;
 };
 
 void Sprite::Load() {
@@ -85,9 +83,9 @@ void Sprite::UpdateAnimation(Game::AnimationState state) {
         ttlRow,
         GetTexture()->GetTextureWidth(),
         GetTexture()->GetTextureHeight(),
-        Game::FrameDirection::Vertical
+        dir
     );
-
+    std::cout << "Frame: " << currentFrame << std::endl;
     renderRect = rect;
 }
 
@@ -170,3 +168,7 @@ void Sprite::SetFramesPerStep(int f) { framesPerStep = f; }
 // Frames for animation
 int Sprite::GetUsedFrames() const { return usedFrames; }
 void Sprite::SetUsedFrames(int f) { usedFrames = f; }
+
+// --- Frame Direction ---
+Game::FrameDirection Sprite::GetFrameDir() const { return dir; }
+void Sprite::SetFrameDir(Game::FrameDirection d) { dir = d; }

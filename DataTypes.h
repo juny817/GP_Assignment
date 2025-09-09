@@ -7,7 +7,7 @@
 // GameObject Data
 // --------------------
 struct GameObjectData {
-    enum class Type { Player };
+    enum class Type { Player, Environment, Interactable };
     enum class RenderType { Horizontal, Vertical };
     enum class SpriteType { Square, Circle };
 
@@ -32,6 +32,10 @@ struct GameObjectData {
     SpriteType spriteType;
     bool calcCenter;
     D3DXVECTOR2 center;
+    bool calcRenderRect;
+    RECT renderRect;
+    bool calcCollisionRect;
+    RECT collisionRect;
 
     GameObjectData(
         const std::string& texPath,
@@ -53,7 +57,11 @@ struct GameObjectData {
         RenderType renderType,
         SpriteType spriteType,
         bool calcCenter,
-        D3DXVECTOR2 center
+        D3DXVECTOR2 center,
+        bool calcRenderRect = true,
+        RECT renderRect = {0, 0, 0, 0},
+        bool calcCollisionRect = true,
+        RECT collisionRect = {0, 0, 0, 0}
     ) :
         texturePath(texPath),
         textureWidth(texW),
@@ -75,7 +83,11 @@ struct GameObjectData {
         renderType(renderType),
         spriteType(spriteType),
         calcCenter(calcCenter),
-        center(center)
+        center(center),
+        calcRenderRect(calcRenderRect),
+        renderRect(renderRect),
+        calcCollisionRect(calcCollisionRect),
+        collisionRect(collisionRect)
     {}
 };
 
@@ -85,6 +97,7 @@ struct UIComponentData {
         None,
         MainMenu,
         Level1,
+        Game2,
         Quit
     };
 
@@ -109,6 +122,8 @@ struct UIComponentData {
     bool isVisible;
     int zOrder;
     ButtonEvent buttonEvent;
+    bool calcCollisionRect;
+    RECT collisionRect;
 
     bool active;
 
@@ -131,7 +146,9 @@ struct UIComponentData {
         float rotation_ = 0.0f,
         bool isVisible_ = true,
         int zOrder_ = 0,
-        ButtonEvent buttonEvent = ButtonEvent::None
+        ButtonEvent buttonEvent = ButtonEvent::None,
+        bool calcCollisionRect = true,
+        RECT collisionRect = {0, 0, 0, 0}
     ) :
         textRect(textRect_),
         content(content_),
@@ -151,7 +168,9 @@ struct UIComponentData {
         rotation(rotation_),
         isVisible(isVisible_),
         zOrder(zOrder_),
-        buttonEvent(buttonEvent)
+        buttonEvent(buttonEvent),
+        calcCollisionRect(calcCollisionRect),
+        collisionRect(collisionRect)
     {}
 };
 

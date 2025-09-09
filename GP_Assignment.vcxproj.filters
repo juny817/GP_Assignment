@@ -132,6 +132,18 @@
     <ClCompile Include="ArrowCursor.cpp">
       <Filter>Game\Cursor</Filter>
     </ClCompile>
+    <ClCompile Include="Game2.cpp">
+      <Filter>Game\Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Game2Data.cpp">
+      <Filter>Game\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Environment.cpp">
+      <Filter>Game\GameObjects\Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="InteractableObject.cpp">
+      <Filter>Game\GameObjects\Entities</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Timer.h">
@@ -214,6 +226,18 @@
     </ClInclude>
     <ClInclude Include="ArrowCursor.h">
       <Filter>Game\Cursor</Filter>
+    </ClInclude>
+    <ClInclude Include="Game2.h">
+      <Filter>Game\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Game2Data.h">
+      <Filter>Game\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Environment.h">
+      <Filter>Game\GameObjects\Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="InteractableObject.h">
+      <Filter>Game\GameObjects\Entities</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
