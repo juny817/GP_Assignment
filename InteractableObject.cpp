@@ -2,90 +2,112 @@
 #include "Input.h"
 #include <iostream>
 #include "Game.h"
+#include "GameWnd.h"
 
 void InteractableObject::Update() {
-
-    if (GetSprite()->GetCurrentFrame() == GetSprite()->GetTotalFrames() - 1)
+    if (GetSprite()->GetCurrentFrame() == GetSprite()->GetTotalFrames() - 1 && movable)
     {
-        GetSprite()->UpdateAnimation(animationState);
-        Reset();
+        StopAnimation();
     }
-    else
-    {
-        GetSprite()->UpdateAnimation(animationState);
-        if (animationState == Game::AnimationState::Move)
-        {
-            GetSprite()->SetRotation(0.0f);
-        }
-    }
-    force = { 0, 0 };
+    GetSprite()->UpdateAnimation(animationState);
 
     if (state == State::Aiming) {
-        float tempAngle = angle;
-        if (Input::KEYDOWN(Input::diKeys, DIK_A)) {
-            power -= 1.0f; 
-            std::cout << "Power: " << power << std::endl;
-        }
-        if (Input::KEYDOWN(Input::diKeys, DIK_D)) {
-            power += 1.0f; 
-            std::cout << "Power: " << power << std::endl;
-        }
-
-        if (power < 0) power = 0;
-        if (power > 10) power = 10;
 
         if (Input::KEYDOWN(Input::diKeys, DIK_W)) {
-            tempAngle += 1;
-            std::cout << "Angle: " << angle << std::endl;
+            tempAngle++;
         }
         if (Input::KEYDOWN(Input::diKeys, DIK_S)) {
-            tempAngle -= 1;
-            std::cout << "Angle: " << angle << std::endl;
+            tempAngle--;
         }
 
-        if (tempAngle < 0) tempAngle = 0;
-        if (tempAngle > 180) tempAngle = 180;
+        if (tempAngle < 0) tempAngle += 360;
+        if (tempAngle >= 360) tempAngle -= 360;
+
+        if (!((tempAngle >= 0 && tempAngle <= 90) || (tempAngle >= 270 && tempAngle < 360))) {
+            if (tempAngle > 90 && tempAngle < 180) tempAngle = 90;
+            if (tempAngle > 180 && tempAngle < 270) tempAngle = 270;
+        }
 
         if (tempAngle != angle)
         {
             angle = tempAngle;
-            float rad = D3DXToRadian(tempAngle);
-            GetSprite()->SetRotation(rad);
+            radian = D3DXToRadian(tempAngle);
+            radian = -radian;
+            GetSprite()->SetRotation(radian);
         }
 
-        if (Input::KEYDOWN(Input::diKeys, DIK_RETURN)) {
-            std::cout << "Enter pressed" << std::endl;
-            Fire();
+        if (movable)
+        {
+           if (Input::KEYDOWN(Input::diKeys, DIK_A)) {
+                power -= 0.2f;
+            }
+            if (Input::KEYDOWN(Input::diKeys, DIK_D)) {
+                power += 0.2f;
+            }
+
+            if (power < 0) power = 0;
+            if (power > 18) power = 18;
+
+            if (Input::KEYDOWN(Input::diKeys, DIK_UP)) {
+                mass += 0.2f;
+            }
+            if (Input::KEYDOWN(Input::diKeys, DIK_DOWN)) {
+                mass -= 0.2f;
+            }
+
+            if (mass < 1) mass = 1;
+            if (mass > 3) mass = 3;
+
+            if (Input::KEYDOWN(Input::diKeys, DIK_RETURN))
+            {
+               
+                velocity.x = cos(radian) * power / mass;
+                velocity.y = sin(radian) * power / mass;
+                state = State::Fired;
+            }
         }
-        
+
     }
-    else if (state == State::Fired) {
-        
-        velocity += acceleration + D3DXVECTOR2{0, 1};
-        GetSprite()->SetPosition(GetSprite()->GetPosition() + velocity);
-        Decelerate();
+    else if (state == State::Fired && animationState != Game::AnimationState::Move)
+    {
+        Fire();
     }
+    
 	GetSprite()->Update();
 }
 
 void InteractableObject::Fire() {
-    state = State::Fired;
-    float rad = D3DXToRadian(angle);
-    force.x = sin(rad) * power;
-    force.y = -cos(rad) * power;
-    acceleration = force / mass;
+    if (state != State::Fired) return;
+
+    acceleration = { 0, 0.15 };
+
+    velocity += acceleration;
+
+    GetSprite()->SetPosition(GetSprite()->GetPosition() + velocity);
+
+    if (GetSprite()->GetPosition().y <= 0)
+    {
+        velocity.y *= -1;
+    }
+    if (GetSprite()->GetPosition().x <= 0 ||
+        GetSprite()->GetPosition().x >= GameWnd::GetWidth() - GetSprite()->GetSpriteWidth())
+    {
+        velocity.x *= -1;
+    }
 }
 
-void InteractableObject::Stop() {
-    animationState = Game::AnimationState::Move;
-    state = State::Aiming;
-    force = { 0.0f, 0.0f };
-    acceleration = { 0.0f, 0.0f };
-    velocity = { 0.0f, 0.0f };
-    power = 0;
-    angle = 0;
-    //GetSprite()->SetRotation(0.0f);
-    GetSprite()->SetUsedFrames(GetSprite()->GetTotalFrames());
+void InteractableObject::PlayAnimation() {
+    if (movable)
+    {
+        animationState = Game::AnimationState::Move;
+        GetSprite()->SetUsedFrames(GetSprite()->GetTotalFrames());
+        force = {0, 0};
+        acceleration = {0, 0};
+        velocity = {0, 0};
+        power = 0;
+        mass = 0;
+    }
+    ResetRotation();
 }
 
 void InteractableObject::Decelerate() {
@@ -95,11 +117,23 @@ void InteractableObject::Decelerate() {
     if (velocity.x == 0 && velocity.y == 0) state = State::Aiming;
 }
 
-void InteractableObject::Reset() {
-    GetSprite()->SetUsedFrames(1);
-    animationState = Game::AnimationState::Idle;
-    GetSprite()->SetPosition({ 0, 300 });
-    GetSprite()->SetRotation(0.0f);
+void InteractableObject::StopAnimation() {
+
+    if (movable)
+    {
+        state = State::Aiming;
+        animationState = Game::AnimationState::Idle;
+        GetSprite()->SetPosition({ 140,400 });
+        GetSprite()->SetUsedFrames(1);
+    }
+    ResetRotation();
+}
+
+void InteractableObject::ResetRotation() {
+    angle = 0;
+    tempAngle = 0;
+    radian = D3DXToRadian(angle);
+    GetSprite()->SetRotation(radian);
 }
 
 // --- Animation State ---

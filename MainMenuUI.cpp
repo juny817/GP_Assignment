@@ -15,7 +15,7 @@ void MainMenuUI::Init() {
 }
 
 void MainMenuUI::Update() {
-
+	
 }
 
 std::unique_ptr<UIComponent>* MainMenuUI::GetUIComponents() {
@@ -24,4 +24,12 @@ std::unique_ptr<UIComponent>* MainMenuUI::GetUIComponents() {
 
 size_t MainMenuUI::GetUIComponentCount() const {
 	return uiComponents.size();
+}
+
+std::unique_ptr<UIComponent>* MainMenuUI::GetPanelComponents() {
+	return nullptr;
+}
+
+size_t MainMenuUI::GetPanelComponentCount() const {
+	return 0;
 }

@@ -6,7 +6,7 @@ UIComponentData mainMenuUIData[MAINMENU_UI_COUNT] = {
     {   {0, 0, 1296, 100}, 
         "Welcome to play !",
         DT_CENTER | DT_VCENTER, 
-        D3DCOLOR_XRGB(255, 255, 255), -1,                   // chLength
+        D3DCOLOR_XRGB(255, 255, 255), -1, // chLength
         Graphics::FontType::Title, true
     },
     // button 1: Game 1

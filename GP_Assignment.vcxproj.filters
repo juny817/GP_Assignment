@@ -144,6 +144,21 @@
     <ClCompile Include="InteractableObject.cpp">
       <Filter>Game\GameObjects\Entities</Filter>
     </ClCompile>
+    <ClCompile Include="Game2UI.cpp">
+      <Filter>Game\UI\SceneUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Enermy.cpp">
+      <Filter>Game\GameObjects\Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="GameOver.cpp">
+      <Filter>Game\Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="GameOverUI.cpp">
+      <Filter>Game\UI\SceneUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GameOverData.cpp">
+      <Filter>Game\Data</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Timer.h">
@@ -238,6 +253,21 @@
     </ClInclude>
     <ClInclude Include="InteractableObject.h">
       <Filter>Game\GameObjects\Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="Game2UI.h">
+      <Filter>Game\UI\SceneUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Enermy.h">
+      <Filter>Game\GameObjects\Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="GameOver.h">
+      <Filter>Game\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="GameOverUI.h">
+      <Filter>Game\UI\SceneUI</Filter>
+    </ClInclude>
+    <ClInclude Include="GameOverData.h">
+      <Filter>Game\Data</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

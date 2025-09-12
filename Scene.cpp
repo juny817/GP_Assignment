@@ -15,17 +15,17 @@ void Scene::Render() {
 	if (spriteBrush)
 	{
 		spriteBrush->Begin(D3DXSPRITE_ALPHABLEND);
-		spriteBrush->SetTransform(&Graphics::GetIdentityMatrix());
 
 		if (backGround)
 		{
+			spriteBrush->SetTransform(&Graphics::GetIdentityMatrix());
 			backGround->Render();
 		}
 
-		spriteBrush->SetTransform(&Graphics::GetIdentityMatrix());
 		auto ui = GetUI();
 		if (ui)
 		{
+			spriteBrush->SetTransform(&Graphics::GetIdentityMatrix());
 			ui->Render();
 		}
 
@@ -35,6 +35,14 @@ void Scene::Render() {
 				if (objs[i] && objs[i]->GetStatus())
 					objs[i]->Render();
 			}
+		}
+
+		if (panel && ui)
+		{
+			spriteBrush->SetTransform(&Graphics::GetIdentityMatrix());
+			panel->Render();
+			spriteBrush->SetTransform(&Graphics::GetIdentityMatrix());
+			ui->RenderPanel();
 		}
 
 		if (Game::GetCursor() && Game::GetCursor()->GetStatus())

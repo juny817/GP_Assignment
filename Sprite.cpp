@@ -55,7 +55,7 @@ void Sprite::Load() {
 void Sprite::Update() {
     D3DXMatrixTransformation2D(
         &matScale,
-        nullptr,
+        &center,
         0.0f,
         &scale,
         &center,
@@ -65,6 +65,7 @@ void Sprite::Update() {
 }
 
 void Sprite::Render() {
+    if (!isVisible) return;
     Graphics::GetSpriteBrush()->SetTransform(&matScale);
     Graphics::GetSpriteBrush()->Draw(
         texture->GetD3DTexture(),
@@ -76,6 +77,7 @@ void Sprite::Render() {
 }
 
 void Sprite::UpdateAnimation(Game::AnimationState state) {
+    if (usedFrames == 0) return;
     currentFrame = ((Game::GetGlobalFrame() / framesPerStep) % usedFrames ) * static_cast<int>(state);
     RECT rect = Game::CalcFrameRect(
         currentFrame,
@@ -85,7 +87,6 @@ void Sprite::UpdateAnimation(Game::AnimationState state) {
         GetTexture()->GetTextureHeight(),
         dir
     );
-    std::cout << "Frame: " << currentFrame << std::endl;
     renderRect = rect;
 }
 

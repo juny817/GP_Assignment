@@ -19,4 +19,5 @@ public:
 private:
 protected:
 	std::unique_ptr<SquareSprite> backGround{};
+	std::unique_ptr<SquareSprite> panel{};
 };

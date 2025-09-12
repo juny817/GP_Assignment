@@ -78,7 +78,7 @@ namespace {
             return false;
         }
 
-        if (FAILED(D3DXCreateFont(d3dDevice, 20, 0, FW_NORMAL, 1, FALSE,
+        if (FAILED(D3DXCreateFont(d3dDevice, 28, 0, FW_NORMAL, 1, FALSE,
             DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
             DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE,
             "Tahoma", &bodyFontBrush))) {

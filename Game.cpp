@@ -5,6 +5,7 @@
 #include "MainMenu.h"
 #include "Level1.h"
 #include "Game2.h"
+#include "GameOver.h"
 
 #include "SoundManager.h"
 
@@ -12,6 +13,7 @@
 #include "Player.h"
 #include "Environment.h"
 #include "InteractableObject.h"
+#include "Enermy.h"
 
 #include "DataTypes.h"
 
@@ -35,6 +37,7 @@ namespace {
     int FPS = 60;
     int globalFrame = 0;
     D3DXVECTOR2 gravity = { 0, 0 };
+    bool tutorial = true;
 
     Game::GameState gameState = Game::GameState::MainMenu;
     Game::GameState pendingState = Game::GameState::MainMenu;
@@ -144,6 +147,7 @@ namespace Game {
         RegisterScene(GameState::MainMenu, []() { return std::make_unique<MainMenu>(); });
         RegisterScene(GameState::Level1, []() { return std::make_unique<Level1>(); });
         RegisterScene(GameState::Game2, []() { return std::make_unique<Game2>(); });
+        RegisterScene(GameState::GameOver, []() { return std::make_unique<GameOver>(); });
 
         sceneStack.push(std::make_unique<MainMenu>());
         sceneStack.top()->Init();
@@ -284,6 +288,9 @@ namespace Game {
         case GameObjectData::Type::Interactable:
             obj = std::make_unique<InteractableObject>(sprite, data.active);
             break;
+        case GameObjectData::Type::Enermy:
+            obj = std::make_unique<Enermy>(sprite, data.active);
+            break;
         default:
             obj = std::make_unique<Environment>(sprite, data.active);
         }
@@ -293,7 +300,6 @@ namespace Game {
     }
 
     std::unique_ptr<UIComponent> CreateUIComponent(const UIComponentData& data) {
-
         std::unique_ptr<Text> text = std::make_unique<Text>(
             data.textRect,
             data.content,
@@ -343,6 +349,7 @@ namespace Game {
         return cursor.get();
     }
     float GetDeltaTime() { return frameTimer.GetDeltaTime(); };
+    bool GetTutorial() { return tutorial; }
 
     // --- Setter ---
     void SetFPS(int fps) {
@@ -354,4 +361,6 @@ namespace Game {
     void SetCursor(std::unique_ptr<Cursor> newCursor) {
         cursor = std::move(newCursor);
     }
+    void SetTutorial(bool t) { tutorial = t; }
+
 }

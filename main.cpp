@@ -10,6 +10,7 @@
 
 #pragma once
 #include <Windows.h>
+#include <ctime>
 #include "Program.h"
 #include "Game.h"
 #include "Input.h"
@@ -42,6 +43,8 @@ int main(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nSho
 		Program::ShutDownProgram();
 		return 1;
 	}
+
+	std::srand(static_cast<unsigned>(std::time(nullptr)));
 
 	while (WindowIsRunning())
 	{

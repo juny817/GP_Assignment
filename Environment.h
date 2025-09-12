@@ -9,4 +9,5 @@ public:
     void Update() override;
     ~Environment() override = default;
 private:
+    Game::AnimationState animationState = Game::AnimationState::Move;
 };

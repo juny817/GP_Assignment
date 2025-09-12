@@ -7,7 +7,7 @@
 // GameObject Data
 // --------------------
 struct GameObjectData {
-    enum class Type { Player, Environment, Interactable };
+    enum class Type { Player, Environment, Interactable, Enermy };
     enum class RenderType { Horizontal, Vertical };
     enum class SpriteType { Square, Circle };
 

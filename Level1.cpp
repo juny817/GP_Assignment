@@ -2,6 +2,8 @@
 #include "Game.h"
 #include "Input.h"
 #include "UI.h"
+#include <iostream>
+#include "Sprite.h"
 
 void Level1::Init() {
 
@@ -9,6 +11,11 @@ void Level1::Init() {
         auto obj = Game::CreateGameObject(level1GameObjectData[i]);
         if (obj) {
             gameObjects[i] = std::move(obj);
+            std::cout << "Center: " << gameObjects[i]->GetSprite()->GetCenter().x << " " << gameObjects[i]->GetSprite()->GetCenter().y << std::endl;
+            std::cout << "left: " << gameObjects[i]->GetSprite()->GetRenderRect().left << " right "
+                << gameObjects[i]->GetSprite()->GetRenderRect().right << " top " <<
+                gameObjects[i]->GetSprite()->GetRenderRect().top << " bottom " <<
+                gameObjects[i]->GetSprite()->GetRenderRect().bottom << " top " << std::endl;
         }
     }
 }

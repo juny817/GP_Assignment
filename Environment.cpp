@@ -3,5 +3,5 @@
 
 
 void Environment::Update() {
-	
+	GetSprite()->UpdateAnimation(animationState);
 }

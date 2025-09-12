@@ -12,7 +12,8 @@ public:
 
     std::unique_ptr<UIComponent>* GetUIComponents() override;
     size_t GetUIComponentCount() const override;
-
+    std::unique_ptr<UIComponent>* GetPanelComponents() override;
+    size_t GetPanelComponentCount() const override;
 private:
     std::array<std::unique_ptr<UIComponent>, MAINMENU_UI_COUNT> uiComponents{};
 };

@@ -36,6 +36,9 @@ void MainMenu::Update(int framesToUpdate) {
 
 
 std::unique_ptr<GameObject>* MainMenu::GetGameObjects() {
+    if (gameObjects.empty()) {
+        return nullptr;
+    }
     return gameObjects.data();
 }
 
