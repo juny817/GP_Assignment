@@ -55,7 +55,6 @@ void Player::Update() {
     if (Input::KEYDOWN(Input::diKeys, DIK_S))
     {
         Decelerate();
-        Game::GetSound().PlayBulletSFX();
     }
     
     if (Input::KEYDOWN(Input::diKeys, DIK_D))
