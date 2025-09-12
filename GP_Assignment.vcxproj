@@ -201,6 +201,7 @@
     <ClInclude Include="MainMenu.h" />
     <ClInclude Include="MainMenuUI.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="Resource.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="Sprite.h" />
@@ -216,6 +217,12 @@
     <None Include="ClassDiagram.cd" />
     <None Include="fmod.dll" />
     <None Include="fmodL.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resource.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\arcade-machine.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

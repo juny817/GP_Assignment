@@ -2,54 +2,47 @@
 #include "fmod.hpp"
 #include <array>
 #include <iostream>
-#include <map>
+#include <d3dx9math.h>
 
 class SoundManager {
 public:
 	void InitializeAudio(); // init fmod sound system
-	void PlayBulletSFX(); // play sound effect
 	void LoadSounds(); // load all sounds
 	void UpdateSounds(); // update all fmod sound system
 	~SoundManager();
+	void ApplyPanSound(
+		FMOD::Channel* channel, 
+		const D3DXVECTOR2& soundPos, 
+		const D3DXVECTOR2& playerPos,
+		float minVolume,
+		float maxVolume
+	);
 
 	void PlayBGM(); // play bgm
+	void PlayCombatBGM(); // play combat bgm
+	void PlayGameOverBGM(); // play combat bgm
 	void StopBGM();
 
-	void PlayCombatBGM(); // play combat bgm
-
-	// --- Getter / Setter ---
-	FMOD::System* GetSystem() const;
-	void SetSystem(FMOD::System* sys);
-
-	FMOD::Sound* GetSound1() const;
-	void SetSound1(FMOD::Sound* s);
-
-	FMOD::Sound* GetBGM() const;
-	void SetBGM(FMOD::Sound* s);
-
-	FMOD::Channel* GetChannel() const;
-	void SetChannel(FMOD::Channel* ch);
-
-	FMOD_RESULT GetResult() const;
-	void SetResult(FMOD_RESULT res);
-
-	void* GetExtraDriverData() const;
-	void SetExtraDriverData(void* data);
+	// Game 2
+	void PlayBoxBreakSound(const D3DXVECTOR2& soundPos, const D3DXVECTOR2& playerPos); // play sound effect
+	void PlaySlimeHitSound(const D3DXVECTOR2& soundPos, const D3DXVECTOR2& playerPos);
+	void PlayGame2LostSound();
+	void PlayStageWinSound();
+	void PlayGame2WinSound();
 private:
-	FMOD::System* system; // virtual graphic card/device - virtual sound card
-	FMOD::Sound* sound1, * bgm, * combatBGM; // textures
-	FMOD::Channel* channel = 0; // scene buffer
-	FMOD::Channel* bgmChannel = 0; // scene buffer
-	FMOD::Channel* bgmChannel2 = 0; // scene buffer
-	FMOD_RESULT result; // HRESULT
-	void* extraDriverData = 0; // no important
+	FMOD::System* system = {}; // virtual graphic card/device - virtual sound card
+	FMOD_RESULT result = {}; // HRESULT
+	void* extraDriverData = 0; // not important
 
-	static constexpr size_t SFX_SIZE = 1;
-	static constexpr size_t BGM_SIZE = 2;
-	static constexpr size_t CHANNEL_SIZE = 2;
-	std::array<FMOD::Sound*, SFX_SIZE> sfxArray{};
-	std::array<FMOD::Sound*, BGM_SIZE> bgmArray{};
-	std::array<FMOD::Channel*, CHANNEL_SIZE> channelArray{};
-	std::map<FMOD::Sound*, FMOD::Channel*> soundChannelMap;
+	// Game 2
+	FMOD::Channel* bgmChannel = 0; 
+	
+	static constexpr size_t GAME2_SFX_SIZE = 5;
+	static constexpr size_t BGM_SIZE = 3;
+	
+	std::array<FMOD::Sound*, GAME2_SFX_SIZE> game2SfxArray = {};
+	std::array<FMOD::Channel*, GAME2_SFX_SIZE> game2SfxChannels = {};
+	FMOD::ChannelGroup* game2SfxGroup = {};
 
+	std::array<FMOD::Sound*, BGM_SIZE> bgmArray = {};
 };

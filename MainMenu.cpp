@@ -7,6 +7,7 @@
 #include "UIComponent.h"
 #include "UI.h"
 #include "Texture.h"
+#include "SoundManager.h"
 
 void MainMenu::Init() {
     backGround = std::make_unique<SquareSprite>(
@@ -31,6 +32,8 @@ void MainMenu::Update(int framesToUpdate) {
         {
             Game::GetCursor()->Logic(components, ui->GetUIComponentCount());
         }
+
+        Game::GetSound().UpdateSounds();
     }
 }
 

@@ -207,7 +207,6 @@ namespace Game {
 
         if (pendingState == GameState::MainMenu) {
             while (sceneStack.size() > 1) {
-                //sound.StopBGM();
                 sound.PlayBGM();
                 sceneStack.pop();
             }
@@ -216,15 +215,33 @@ namespace Game {
             PopScene();
             auto it = sceneRegistry.find(pendingState);
             if (it != sceneRegistry.end()) {
-                //sound.StopBGM();
-                sound.PlayCombatBGM();
+                switch (pendingState)
+                {
+                case Game::GameState::MainMenu:
+                    GameWnd::ModifyWindowText("Main Menu");
+                    sound.PlayBGM();
+                    break;
+                case Game::GameState::Level1:
+                    GameWnd::ModifyWindowText("Space Cleaner");
+                    sound.PlayCombatBGM();
+                    break;
+                case Game::GameState::Game2:
+                    GameWnd::ModifyWindowText("Slime Out!");
+                    sound.PlayCombatBGM();
+                    break;
+                case Game::GameState::GameOver:
+                    GameWnd::GameOverWindowText();
+                    sound.PlayGameOverBGM();
+                    break;
+                default:
+                    break;
+                }
                 PushScene(it->second());
             }
         }
 
         gameState = pendingState;
         hasPendingChange = false;
-        sound.UpdateSounds();
     }
 
     RECT CalcFrameRect(int currentFrame, int ttlCol, int ttlRow,
@@ -319,7 +336,6 @@ namespace Game {
             {
                 sprite->SetFrameWidth(data.spriteRect.right - data.spriteRect.left);
                 sprite->SetFrameHeight(data.spriteRect.bottom - data.spriteRect.top);
-
             }
             else
             {

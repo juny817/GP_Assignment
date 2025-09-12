@@ -1,5 +1,6 @@
 #include "GameWnd.h"
 #include <iostream>
+#include "resource.h"
 
 namespace {
     HWND g_hWnd = NULL;
@@ -58,35 +59,17 @@ namespace {
         wndClass.lpfnWndProc = WindowProcedure;
         wndClass.lpszClassName = "Game";
         wndClass.style = CS_HREDRAW | CS_VREDRAW | CS_DBLCLKS;
-        wndClass.hIcon = LoadIcon(NULL, IDI_WINLOGO);
+        wndClass.hIcon = LoadIcon(g_hInstance, MAKEINTRESOURCE(IDI_ICON1));
+
 
         if (!RegisterClass(&wndClass)) return false;
 
-        int screenWidth = GetSystemMetrics(SM_CXSCREEN);
-        int screenHeight = GetSystemMetrics(SM_CYSCREEN);
-
-        if (isWindowed)
-        {
-            g_hWnd = CreateWindowEx(
-                0, wndClass.lpszClassName, "SpaceWar!",
-                WS_OVERLAPPEDWINDOW,
-                DEFAULT_WND_POS_X, DEFAULT_WND_POS_Y,
-                wndWidth, wndHeight,
-                NULL, NULL, g_hInstance, NULL);
-        }
-        else 
-        {
-            g_hWnd = CreateWindowEx(
-                0,
-                wndClass.lpszClassName,
-                "SpaceWar!",
-                WS_POPUP,
-                0, 0,
-                screenWidth,
-                screenHeight,
-                NULL, NULL, g_hInstance, NULL
-            );
-        }
+        g_hWnd = CreateWindowEx(
+            0, wndClass.lpszClassName, "Main Menu",
+            WS_OVERLAPPEDWINDOW,
+            DEFAULT_WND_POS_X, DEFAULT_WND_POS_Y,
+            wndWidth, wndHeight,
+            NULL, NULL, g_hInstance, NULL);
 
         if (!g_hWnd) return false;
 
@@ -118,6 +101,20 @@ namespace GameWnd {
         UnregisterClass(wndClass.lpszClassName, g_hInstance);
     }
     
+    void ModifyWindowText(const std::string& newTitle) {
+        if (g_hWnd) {
+            SetWindowText(g_hWnd, newTitle.c_str());
+        }
+    }
+
+    void GameOverWindowText() {
+        if (g_hWnd) {
+            char buffer[256];
+            GetWindowText(g_hWnd, buffer, sizeof(buffer));
+            std::string newTitle = std::string(buffer) + " - Game Over!";
+            SetWindowText(g_hWnd, newTitle.c_str());
+        }
+    }
 
     // Getter
     HWND GetHWnd() { return g_hWnd; }

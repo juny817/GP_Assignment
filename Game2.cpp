@@ -12,6 +12,7 @@
 #include "Cursor.h"
 #include "Button.h"
 #include "Texture.h"
+#include "SoundManager.h"
 
 void Game2::Init() {
 
@@ -57,7 +58,7 @@ void Game2::Init() {
         D3DXVECTOR2{ 256, 256 },
         RECT{ 0, 0, 512, 512 },
         D3DCOLOR_ARGB(220, 0, 0, 0),
-        0, false, 0, 1, 1, 1, 10, 1, 1
+        0, false, 0, 1, 1, 1, 1, 1, 1
     );
     panel->Load();
 
@@ -131,12 +132,19 @@ void Game2::Update(int framesToUpdate) {
                         if (auto slimeSprite = AsSquareSprite(gameObjects[4]->GetSprite()))
                         {
                             if (boxSprite->CollisionDetector(*slimeSprite) && !boxHit) {
+                                Game::GetSound().PlayBoxBreakSound(boxSprite->GetPosition(), gameObjects[3].get()->GetSprite()->GetPosition());
+                                Game::GetSound().PlaySlimeHitSound(slimeSprite->GetPosition(), gameObjects[3].get()->GetSprite()->GetPosition());
                                 boxHit = true;
                                 if (difficulty == Difficulty::Tutorial)
                                 {
                                     Game::SetTutorial(false);
                                     changeDifficulty = true;
-                                    content = "Congratulations, you pass the tutorial !\nPress Y to next level";
+                                    if (!stageWin) {
+                                        Game::GetSound().StopBGM();
+                                        Game::GetSound().PlayStageWinSound();
+                                    }
+                                    stageWin = true;
+                                    content = "Congratulations! You’ve completed the tutorial!\nPress Y to start the next challenge!";
                                     component[7]->getText()->SetContent(content.c_str());
                                 }
                                 else
@@ -148,17 +156,20 @@ void Game2::Update(int framesToUpdate) {
                                 boxObj->PlayAnimation();
                                 arrowObj->ResetRotation();
                                 enermy->SetStatus(false);
+                                
                             }
                         }
                         if (auto groundSprite = AsSquareSprite(gameObjects[0]->GetSprite()))
                         {
                             if (boxSprite->CollisionDetector(*groundSprite) && !boxHit) {
+                                Game::GetSound().PlayBoxBreakSound(boxSprite->GetPosition(), gameObjects[3].get()->GetSprite()->GetPosition());
                                 boxHit = true;
                                 boxObj->PlayAnimation();
                                 arrowObj->ResetRotation();
                                 if (difficulty != Difficulty::Tutorial) {
                                     if (boxLeft > 0) boxLeft--;
                                 }
+                                
                             }
                         }
                     }
@@ -206,11 +217,32 @@ void Game2::Update(int framesToUpdate) {
         
                 if (enermyLeft <= 0)
                 {
-                    content = ToString(difficulty) + " level completed" + "\nPress Y to next level";
+                    if (difficulty != Difficulty::Hard)
+                    {
+                        if (!stageWin) {
+                            Game::GetSound().StopBGM();
+                            Game::GetSound().PlayStageWinSound();
+                        }
+                        stageWin = true;
+                        content = " You’ve completed the "+ ToString(difficulty)  +" Level!\nPress Y to start the next challenge!";
+                    }
+                    else {
+                        if (!gameWin) {
+                            Game::GetSound().StopBGM();
+                            Game::GetSound().PlayGame2WinSound();
+                        }
+                        gameWin = true;
+                        content = "No more slimy trouble... for now.\nPress Y to keep going!";
+                    }
+                    
                     component[7]->getText()->SetContent(content.c_str());
                     enermy->SetStatus(false);
                     if (Input::KEYDOWN(Input::diKeys, DIK_Y))
                     {
+                        if (difficulty == Difficulty::Hard)
+                        {
+                            Game::RequestChangeState(Game::GameState::GameOver);
+                        }
                         enermy->SetStatus(true);
                         difficulty++;
 
@@ -233,14 +265,18 @@ void Game2::Update(int framesToUpdate) {
 
                 if (boxLeft <= 0 && enermyLeft > 0)
                 {
-                    content = "You lost !\nPress Y to continue";
+                    if (!gameLost) {
+                        Game::GetSound().StopBGM();
+                        Game::GetSound().PlayGame2LostSound();
+                    }
+                    gameLost = true;
+                    content = "Slimed! You lost!\nPress Y to keep going!";
                     component[7]->getText()->SetContent(content.c_str());
                     enermy->SetStatus(false);
                     if (Input::KEYDOWN(Input::diKeys, DIK_Y)) {
                         Game::RequestChangeState(Game::GameState::GameOver);
                     }
                 }
-        
             } 
         }
         
@@ -254,7 +290,6 @@ void Game2::Update(int framesToUpdate) {
 
         if (Input::KEYDOWN(Input::diKeys, DIK_P))
         {
-            //Game::RequestChangeState(Game::GameState::MainMenu);
             Pause();
         }
 
@@ -266,6 +301,8 @@ void Game2::Update(int framesToUpdate) {
                 Game::GetCursor()->Logic(components, ui->GetPanelComponentCount());
             }
         }
+
+        Game::GetSound().UpdateSounds();
     }
 }
 
@@ -308,6 +345,8 @@ void Game2::RandomEnermyPos(Enermy* enermy) {
 void Game2::EasyLevel() {
     if (auto enermy = AsEnermy(gameObjects[4].get()))
     {
+        Game::GetSound().PlayCombatBGM();
+        stageWin = false;
         float randPosX = 300.0f + static_cast<float>(std::rand()) / RAND_MAX * (GameWnd::GetWidth() - enermy->GetSprite()->GetSpriteWidth() - 300.0f);
         difficulty = Difficulty::Easy;
         enermy->SetPower(static_cast<int>(difficulty));
@@ -319,6 +358,8 @@ void Game2::EasyLevel() {
 void Game2::MediumLevel() {
     if (auto enermy = AsEnermy(gameObjects[4].get()))
     {
+        Game::GetSound().PlayCombatBGM();
+        stageWin = false;
         boxLeft = 5;
         enermyLeft = 3;
         enermy->SetPower(static_cast<int>(difficulty));
@@ -331,6 +372,8 @@ void Game2::HardLevel() {
    
     if (auto enermy = AsEnermy(gameObjects[4].get()))
     {
+        Game::GetSound().PlayCombatBGM();
+        stageWin = false;
         boxLeft = 5;
         enermyLeft = 3;
         enermy->SetPower(static_cast<int>(difficulty));

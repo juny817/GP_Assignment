@@ -7,7 +7,6 @@ Enermy::Enermy(std::shared_ptr<Sprite> sprite, bool active) : GameObject(sprite,
     power = 0.0f;
     velocity = { power, 0 };
     state = Game::AnimationState::Move;
-    std::cout << "Power " << power << std::endl;
 }
 
 void Enermy::Move() {

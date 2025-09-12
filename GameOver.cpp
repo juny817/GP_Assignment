@@ -7,18 +7,9 @@
 #include "UIComponent.h"
 #include "UI.h"
 #include "Texture.h"
+#include "SoundManager.h"
 
 void GameOver::Init() {
-    /*backGround = std::make_unique<SquareSprite>(
-        std::make_shared<Texture>("Assets/mainMenuBG.jpg", 2048, 1024),
-        D3DXVECTOR2{ 0, 0 },
-        D3DXVECTOR2{ 0.65, 0.75 },
-        D3DXVECTOR2{ 0, 0 },
-        RECT{ 0, 0, 2048, 1024 },
-        D3DCOLOR_ARGB(255, 255, 255, 255),
-        0, true, 0, 1, 1, 1, 1, 1, 1
-    );
-    backGround->Load();*/
     ui->Init();
 }
 
@@ -31,6 +22,7 @@ void GameOver::Update(int framesToUpdate) {
         {
             Game::GetCursor()->Logic(components, ui->GetUIComponentCount());
         }
+        Game::GetSound().UpdateSounds();
     }
 }
 

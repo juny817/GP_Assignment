@@ -1,5 +1,6 @@
 #pragma once
 #include <Windows.h>
+#include <string>
 
 namespace GameWnd {
     bool Init(WNDPROC WindowProcedure);
@@ -10,4 +11,6 @@ namespace GameWnd {
     int GetWidth();
     int GetHeight();
     bool IsWindowed();
+    void ModifyWindowText(const std::string& newTitle);
+    void GameOverWindowText();
 }
