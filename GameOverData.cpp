@@ -24,7 +24,7 @@ UIComponentData gameOverUIData[GAMEOVER_UI_COUNT] = {
         Graphics::FontType::Button, true,
         200, 50, true,
         {0, 0, 200, 50}, "Assets/whiteBg.png",
-        {400.0f, 354.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
+        {350.0f, 354.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
         UIComponentData::ButtonEvent::Game2,
         true,
         {}
@@ -37,7 +37,7 @@ UIComponentData gameOverUIData[GAMEOVER_UI_COUNT] = {
         Graphics::FontType::Button, true,
         200, 50, true,
         {0, 0, 200, 50}, "Assets/whiteBg.png",
-        {700.0f, 354.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
+        {750.0f, 354.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
         UIComponentData::ButtonEvent::MainMenu,
         true,
         {}

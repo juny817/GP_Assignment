@@ -84,7 +84,7 @@ GameObjectData game2GameObjectData[GAME2_OBJ_COUNT] = {
 
 UIComponentData game2UIData[GAME2_UI_COUNT] = {
     {   {50, 0, 500, 100},
-        "[W]/[S] to adjust angle\nAngle: -270° (Direction: Right Down)",
+        "[W]/[S] to adjust angle\nAngle: ",
         DT_LEFT | DT_VCENTER,
         D3DCOLOR_XRGB(255, 255, 255), -1, // chLength
         Graphics::FontType::Body, true
@@ -126,8 +126,8 @@ UIComponentData game2UIData[GAME2_UI_COUNT] = {
         D3DCOLOR_XRGB(255, 255, 255), -1, // chLength
         Graphics::FontType::Body, true
     },
-    {   {550, 0, 1100, 700},
-        "Adjust your power to 10 to hit the slime",
+    {   {550, 0, 1250, 700},
+        "Try adjusting your power to 9\nLand a hit on the slime!",
         DT_LEFT | DT_VCENTER,
         D3DCOLOR_XRGB(255, 0, 0), -1, // chLength
         Graphics::FontType::Title, true
@@ -157,7 +157,7 @@ UIComponentData panelUIData[PANEL_UI_COUNT] = {
         Graphics::FontType::Button, false,
         200, 50, true,
         {0, 0, 200, 50}, "Assets/whiteBg.png",
-        {400.0f, 354.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
+        {350.0f, 354.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
         UIComponentData::ButtonEvent::None,
         true,
         {}
@@ -170,7 +170,7 @@ UIComponentData panelUIData[PANEL_UI_COUNT] = {
         Graphics::FontType::Button, false,
         200, 50, true,
         {0, 0, 200, 50}, "Assets/whiteBg.png",
-        {700.0f, 354.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
+        {750.0f, 354.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
         UIComponentData::ButtonEvent::MainMenu,
         true,
         {}

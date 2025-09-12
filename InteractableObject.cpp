@@ -105,7 +105,7 @@ void InteractableObject::PlayAnimation() {
         acceleration = {0, 0};
         velocity = {0, 0};
         power = 0;
-        mass = 0;
+        mass = 1;
     }
     ResetRotation();
 }

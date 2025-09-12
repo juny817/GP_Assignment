@@ -1,67 +1,55 @@
 #include "SoundManager.h"
+#include <fmod_errors.h>
 
 void SoundManager::InitializeAudio() {
 	result = FMOD::System_Create(&system);
 	if (result != FMOD_OK)
 	{
-		std::cout << "FMOD create error: " << result << std::endl;
+		std::cout << "SoundManager::InitializeAudio() - System_Create() - Error: " << FMOD_ErrorString(result) << std::endl;
 	}
 	result = system->init(32, FMOD_INIT_NORMAL, extraDriverData);
 	if (result != FMOD_OK)
 	{
-		std::cout << "FMOD init error: " << result << std::endl;
+		std::cout << "SoundManager::InitializeAudio() - init() - Error: " << FMOD_ErrorString(result) << std::endl;
+	}
+	result = system->createChannelGroup("SFXGroup", &game2SfxGroup);
+	if (result != FMOD_OK)
+	{
+		std::cout << "SoundManager::InitializeAudio() - createChannelGroup() - Error: " << FMOD_ErrorString(result) << std::endl;
+	}
+	for (auto& ch : game2SfxChannels)
+	{
+		if (ch)
+		{
+			ch->setChannelGroup(game2SfxGroup);
+		}
 	}
 }
 
 void SoundManager::LoadSounds() {
-	result = system->createSound("Assets/audio/bulletSFX.wav", FMOD_DEFAULT, 0, &sound1);
-	result = sound1->setMode(FMOD_LOOP_OFF);
-	if (result != FMOD_OK)
-	{
-		std::cout << "FMOD not found error: " << result << std::endl;
-	}
-
-	result = system->createStream("Assets/audio/bgm.mp3", FMOD_DEFAULT, 0, &bgm);
-	result = bgm->setMode(FMOD_LOOP_NORMAL);
-	if (result != FMOD_OK)
-	{
-		std::cout << "FMOD not found error: " << result << std::endl;
-	}
-
-	result = system->createStream("Assets/audio/combatBGM.mp3", FMOD_DEFAULT, 0, &combatBGM);
-	result = combatBGM->setMode(FMOD_LOOP_NORMAL);
-	if (result != FMOD_OK)
-	{
-		std::cout << "FMOD not found error: " << result << std::endl;
-	}
-
-	const char* sfxPaths[SFX_SIZE] = {
-			"Assets/audio/bulletSFX.wav",
+	
+	const char* sfxPaths[GAME2_SFX_SIZE] = {
+			"Assets/audio/woodenBoxBreakSound.mp3",
+			"Assets/audio/slimeHitSound.mp3",
+			"Assets/audio/gameLost.mp3",
+			"Assets/audio/stageWin.mp3",
+			"Assets/audio/gameWin.mp3"
 	};
 
-	for (size_t i = 0; i < SFX_SIZE; ++i) {
-		system->createSound(sfxPaths[i], FMOD_DEFAULT, nullptr, &sfxArray[i]);
-		sfxArray[i]->setMode(FMOD_LOOP_OFF);
+	for (size_t i = 0; i < GAME2_SFX_SIZE; ++i) {
+		system->createSound(sfxPaths[i], FMOD_DEFAULT, nullptr, &game2SfxArray[i]);
+		game2SfxArray[i]->setMode(FMOD_LOOP_OFF);
 	}
 
 	const char* bgmPaths[BGM_SIZE] = {
 			"Assets/audio/bgm.mp3",
-			"Assets/audio/combatBGM.mp3"
+			"Assets/audio/combatBGM.mp3",
+			"Assets/audio/gameoverBGM.mp3"
 	};
 
 	for (size_t i = 0; i < BGM_SIZE; ++i) {
 		system->createStream(bgmPaths[i], FMOD_DEFAULT, nullptr, &bgmArray[i]);
 		bgmArray[i]->setMode(FMOD_LOOP_NORMAL);
-	}
-
-	channelArray.fill(nullptr);
-
-	for (auto& sfx : sfxArray) {
-		soundChannelMap[sfx] = channelArray[0];
-	}
-
-	for (auto& bgm : bgmArray) {
-		soundChannelMap[bgm] = channelArray[1];
 	}
 }
 
@@ -69,94 +57,112 @@ void SoundManager::UpdateSounds() {
 	result = system->update();
 }
 
-void SoundManager::PlayBulletSFX() {
-	/*result = system->playSound(sound1, 0, false, &channel);
-	channel->setVolume(0.5f);*/
-	FMOD::Channel* ch = nullptr;
-	auto it = soundChannelMap.find(sfxArray[0]);
-	if (it != soundChannelMap.end()) {
-		ch = it->second;
-		ch->stop();
-	}
-	result = system->playSound(sfxArray[0], 0, false, &ch);
-	ch->setVolume(0.3f);
-	soundChannelMap[sfxArray[0]] = ch;
-}
-
 void SoundManager::PlayBGM() {
-	/*bgmChannel->stop();
-	result = system->playSound(bgm, 0, false, &bgmChannel);
-	bgmChannel->setVolume(0.5f);*/
-	FMOD::Channel* ch = nullptr;
-	auto it = soundChannelMap.find(bgmArray[0]);
-	if (it != soundChannelMap.end()) {
-		ch = it->second;
-		ch->stop();
-	}
-	result = system->playSound(bgmArray[0], 0, false, &ch);
-	ch->setVolume(0.3f);
-	soundChannelMap[bgmArray[0]] = ch;
-}
-
-void SoundManager::StopBGM() {
-	if (bgmChannel)
-	{
+	if (bgmChannel) {
 		bgmChannel->stop();
 	}
-	if (bgmChannel2)
-	{
-		bgmChannel2->stop();
-	}
+	result = system->playSound(bgmArray[0], 0, false, &bgmChannel);
+	bgmChannel->setVolume(1.0f);
 }
 
 void SoundManager::PlayCombatBGM() {
-	/*bgmChannel->stop();
-	result = system->playSound(combatBGM, 0, false, &bgmChannel);
-	bgmChannel->setVolume(0.3f);*/
-
-	FMOD::Channel* ch = nullptr;
-	auto it = soundChannelMap.find(bgmArray[1]);
-	if (it != soundChannelMap.end()) {
-		ch = it->second;
-		ch->stop();
+	if (bgmChannel) {
+		bgmChannel->stop();
 	}
-	result = system->playSound(bgmArray[1], 0, false, &ch);
-	ch->setVolume(0.2f);
-	soundChannelMap[bgmArray[1]] = ch;
-	
+	result = system->playSound(bgmArray[1], 0, false, &bgmChannel);
+	bgmChannel->setVolume(0.2f);
 }
 
+void SoundManager::PlayGameOverBGM() {
+	if (bgmChannel) {
+		bgmChannel->stop();
+	}
+	std::cout << "Game Over" << std::endl;
+	result = system->playSound(bgmArray[2], 0, false, &bgmChannel);
+	bgmChannel->setVolume(1.0f);
+}
+
+void SoundManager::StopBGM() {
+	if (bgmChannel) {
+		bgmChannel->stop();
+	}
+}
+
+void SoundManager::PlayBoxBreakSound(const D3DXVECTOR2& soundPos, const D3DXVECTOR2& playerPos) {
+	game2SfxGroup->stop();
+	result = system->playSound(game2SfxArray[0], 0, false, &game2SfxChannels[0]);
+	ApplyPanSound(game2SfxChannels[0], soundPos, playerPos, 0.5f, 1.0f);
+}
+
+void SoundManager::PlaySlimeHitSound(const D3DXVECTOR2& soundPos, const D3DXVECTOR2& playerPos) {
+	game2SfxGroup->stop();
+	result = system->playSound(game2SfxArray[1], 0, false, &game2SfxChannels[1]);
+	ApplyPanSound(game2SfxChannels[1], soundPos, playerPos, 1.0f, 2.0f);
+}
+
+void SoundManager::PlayGame2LostSound() {
+	game2SfxGroup->stop();
+	result = system->playSound(game2SfxArray[2], 0, false, &game2SfxChannels[2]);
+}
+
+void SoundManager::PlayStageWinSound() {
+	game2SfxGroup->stop();
+	result = system->playSound(game2SfxArray[3], 0, false, &game2SfxChannels[3]);
+}
+
+void SoundManager::PlayGame2WinSound() {
+	game2SfxGroup->stop();
+	result = system->playSound(game2SfxArray[4], 0, false, &game2SfxChannels[4]);
+}
+
+void SoundManager::ApplyPanSound(
+	FMOD::Channel* channel, 
+	const D3DXVECTOR2& soundPos, 
+	const D3DXVECTOR2& playerPos,
+	float minVolume,
+	float maxVolume)
+{
+	if (!channel) return;
+
+	float maxDistance = 650.0f;
+
+	// --- determine left or right ---
+	float dx = soundPos.x - playerPos.x;
+	float pan = dx / maxDistance;
+	if (pan < -1.0f) pan = -1.0f;
+	if (pan > 1.0f) pan = 1.0f;
+	channel->setPan(pan);
+
+	// --- calculate volume ---
+	float dxDist = soundPos.x - playerPos.x;
+	float dyDist = soundPos.y - playerPos.y;
+	float distance = sqrt(dxDist * dxDist + dyDist * dyDist);
+
+	float t = distance / maxDistance;
+	if (t > 1.0f) t = 1.0f;
+
+	float volume = maxVolume - t * (maxVolume - minVolume);
+	channel->setVolume(volume);
+}
+
+
 SoundManager::~SoundManager() {
-	if (sound1) {
-		sound1->release();
-		sound1 = nullptr;
-	}
-	
-	if (bgm) {
-		bgm->release();
-		bgm = nullptr;
-	}
-
-	if (combatBGM) {
-		combatBGM->release();
-		combatBGM = nullptr;
-	}
-
-	if (channel) {
-		channel->stop();
-		channel = nullptr;
-	}
 
 	if (bgmChannel) {
 		bgmChannel->stop();
 		bgmChannel = nullptr;
 	}
-	if (bgmChannel2) {
-		bgmChannel2->stop();
-		bgmChannel2 = nullptr;
+
+	for (auto& sfxChannel : game2SfxChannels)
+	{
+		if (sfxChannel)
+		{
+			sfxChannel->stop();
+			sfxChannel = nullptr;
+		}
 	}
 
-	for (auto& sfx : sfxArray)
+	for (auto& sfx : game2SfxArray)
 	{
 		if (sfx)
 		{
@@ -174,39 +180,11 @@ SoundManager::~SoundManager() {
 		}
 	}
 
-	for (auto& channel : channelArray)
-	{
-		if(channel)
-		{
-			channel->stop();
-			channel = nullptr;
-		}
-	}
-
 	if (system) {
 		system->close();
 		system->release();
 		system = nullptr;
 	}
 }
-
-// --- Getter / Setter ---
-FMOD::System* SoundManager::GetSystem() const { return system; }
-void SoundManager::SetSystem(FMOD::System* sys) { system = sys; }
-
-FMOD::Sound* SoundManager::GetSound1() const { return sound1; }
-void SoundManager::SetSound1(FMOD::Sound* s) { sound1 = s; }
-
-FMOD::Sound* SoundManager::GetBGM() const { return bgm; }
-void SoundManager::SetBGM(FMOD::Sound* s) { bgm = s; }
-
-FMOD::Channel* SoundManager::GetChannel() const { return channel; }
-void SoundManager::SetChannel(FMOD::Channel* ch) { channel = ch; }
-
-FMOD_RESULT SoundManager::GetResult() const { return result; }
-void SoundManager::SetResult(FMOD_RESULT res) { result = res; }
-
-void* SoundManager::GetExtraDriverData() const { return extraDriverData; }
-void SoundManager::SetExtraDriverData(void* data) { extraDriverData = data; }
 
 

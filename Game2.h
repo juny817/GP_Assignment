@@ -58,11 +58,14 @@ private:
 
 	Difficulty difficulty = Difficulty::Easy;
 	
-	bool completeTutorial = true;
+	bool completeTutorial = false;
 	bool changeDifficulty = false;
 	bool boxHit = false;
 	bool enermyHit = false;
-	bool pause = true;
+	bool pause = false;
+	bool gameLost = false;
+	bool gameWin = false;
+	bool stageWin = false;
 };
 
 inline std::shared_ptr<SquareSprite> AsSquareSprite(const std::shared_ptr<Sprite>& sp) {
