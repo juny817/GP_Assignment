@@ -17,15 +17,16 @@
   <Class Name="Game2" Collapsed="true">
     <Position X="0.75" Y="4.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>BAQAAAEBEQAAFAAEAAAAABGAAAQAAQgQAgACAIgEoAA=</HashCode>
+      <HashCode>BAQgAAEBEQAAFAAEACAACBGAAAQAAQgQAgACAIgEoAA=</HashCode>
       <FileName>Game2.h</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="Game2UI" Collapsed="true">
+  <Class Name="Level1UI" Collapsed="true">
     <Position X="3" Y="7.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQACgCAAAAAAAAAAAAAAAAAAAAAAAAAAAACCAAAAAA=</HashCode>
-      <FileName>Game2UI.h</FileName>
+      <HashCode>AAQICgCAAAAAAAAAAAAAAAAAAAAAAAAAAAACCAAAAAA=</HashCode>
+      <FileName>Level1UI.h</FileName>
+      <NewMemberFileName>Game2UI.h</NewMemberFileName>
     </TypeIdentifier>
   </Class>
   <Class Name="GameOver" Collapsed="true">
@@ -100,13 +101,6 @@
   </Class>
   <Class Name="Enermy" Collapsed="true">
     <Position X="0.75" Y="1.75" Width="1.5" />
-    <NestedTypes>
-      <Enum Name="Enermy::MoveDir" Collapsed="true">
-        <TypeIdentifier>
-          <NewMemberFileName>Enermy.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Enum>
-    </NestedTypes>
     <TypeIdentifier>
       <HashCode>YIwEBECEAYAAAAgAEAAAAAAAEQEIAUQEAERBAiRAAIA=</HashCode>
       <FileName>Enermy.h</FileName>
@@ -136,7 +130,7 @@
   <Class Name="SoundManager" Collapsed="true">
     <Position X="13.25" Y="0.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>QACAAAAEAAAAAACCRIUARAgCAAQQEAAIAAAAAAQJAAA=</HashCode>
+      <HashCode>QAAAAAAFAAAAAACCRIUARAgCAAQQEAAIAAAAAAQJAEA=</HashCode>
       <FileName>SoundManager.h</FileName>
     </TypeIdentifier>
   </Class>

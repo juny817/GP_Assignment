@@ -17,7 +17,7 @@ GameObjectData level1GameObjectData[LEVEL1_OBJ_COUNT] = {
     }
 };
 
-UIComponentData level1UIComponentData[LEVEL1_UI_COUNT] = {
+UIComponentData level1UIData[LEVEL1_UI_COUNT] = {
     //HP
     {
         {/*topleftbottomright */ 50,0,500,300},"HP:",
@@ -31,7 +31,7 @@ UIComponentData level1UIComponentData[LEVEL1_UI_COUNT] = {
 
 };
 
-UIComponentData panelUIData[PANEL_UI_COUNT] = {
+UIComponentData panelLv1UIData[PANELLV1_UI_COUNT] = {
     {
         {0, 0, 1296, 500},
         "Pause",

@@ -167,6 +167,12 @@
     <ClCompile Include="MainMenuData.cpp">
       <Filter>Game\Scenes\MainMenu</Filter>
     </ClCompile>
+    <ClCompile Include="Level1UI.cpp">
+      <Filter>Game\Scenes\SpaceCleaner</Filter>
+    </ClCompile>
+    <ClCompile Include="Meteor.cpp">
+      <Filter>Game\GameObjects\Entities</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Timer.h">
@@ -279,6 +285,12 @@
     </ClInclude>
     <ClInclude Include="MainMenuData.h">
       <Filter>Game\Scenes\MainMenu</Filter>
+    </ClInclude>
+    <ClInclude Include="Level1UI.h">
+      <Filter>Game\Scenes\SpaceCleaner</Filter>
+    </ClInclude>
+    <ClInclude Include="Meteor.h">
+      <Filter>Game\GameObjects\Entities</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

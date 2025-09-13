@@ -14,8 +14,8 @@ void Level1UI::Init() {
 		}
 	}
 
-	for (int i = 0; i < PANEL_UI_COUNT; i++) {
-		auto obj = Game::CreateUIComponent(panelUIData[i]);
+	for (int i = 0; i < PANELLV1_UI_COUNT; i++) {
+		auto obj = Game::CreateUIComponent(panelLv1UIData[i]);
 		if (obj) {
 			panelComponents[i] = std::move(obj);
 		}
