@@ -1,18 +1,11 @@
-<<<<<<< HEAD
-﻿  ArrowCursor.cpp
+﻿  Game.cpp
   D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-  Button.cpp
-  CircleSprite.cpp
-  Cursor.cpp
-C:\Users\choon\source\repos\GP_Assignment\CircleSprite.cpp(38,37): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-C:\Users\choon\source\repos\GP_Assignment\CircleSprite.cpp(39,39): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-C:\Users\choon\source\repos\GP_Assignment\CircleSprite.cpp(45,36): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
-  Enermy.cpp
-  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-  Environment.cpp
-  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-  Game.cpp
-  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+  Game2.cpp
+C:\Users\choon\source\repos\GP_Assignment\Game2Data.h(10,15): error C2374: 'PANEL_UI_COUNT': redefinition; multiple initialization
+  (compiling source file 'Game.cpp')
+  C:\Users\choon\source\repos\GP_Assignment\Level1Data.h(10,15):
+  see declaration of 'PANEL_UI_COUNT'
+  
 C:\Users\choon\source\repos\GP_Assignment\Game.cpp(274,27): warning C4244: 'initializing': conversion from 'LONG' to 'float', possible loss of data
 C:\Users\choon\source\repos\GP_Assignment\Game.cpp(275,28): warning C4244: 'initializing': conversion from 'LONG' to 'float', possible loss of data
 C:\Users\choon\source\repos\GP_Assignment\Game.cpp(286,57): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
@@ -23,62 +16,6 @@ C:\Users\choon\source\repos\GP_Assignment\Game.cpp(337,61): warning C4244: 'argu
 C:\Users\choon\source\repos\GP_Assignment\Game.cpp(338,63): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
 C:\Users\choon\source\repos\GP_Assignment\Game.cpp(342,64): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
 C:\Users\choon\source\repos\GP_Assignment\Game.cpp(343,66): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\xutility(255,82): warning C4244: 'argument': conversion from '_Ty' to 'float', possible loss of data
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\xutility(255,82): warning C4244:         with
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\xutility(255,82): warning C4244:         [
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\xutility(255,82): warning C4244:             _Ty=int
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\xutility(255,82): warning C4244:         ]
-  (compiling source file 'Game.cpp')
-  C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\xutility(255,82):
-  the template instantiation context (the oldest one first) is
-  	C:\Users\choon\source\repos\GP_Assignment\Game.cpp(158,18):
-  	see reference to function template instantiation 'std::shared_ptr<SquareSprite> std::make_shared<SquareSprite,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,RECT,D3DCOLOR,int,bool,int,int,int,int,int,int,int>(std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,RECT &&,D3DCOLOR &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
-  	C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(2738,46):
-  	see reference to function template instantiation 'std::_Ref_count_obj2<SquareSprite>::_Ref_count_obj2<_Ty,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,tagRECT,unsigned long,int,bool,int,int,int,int,int,int,int>(_Ty &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,tagRECT &&,unsigned long &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
-=======
-﻿  Game.cpp
-  C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-D:\University_Subject\Game_Assignment_Framework_also_inside\Game.cpp(274,27): warning C4244: 'initializing': conversion from 'LONG' to 'float', possible loss of data
-D:\University_Subject\Game_Assignment_Framework_also_inside\Game.cpp(275,28): warning C4244: 'initializing': conversion from 'LONG' to 'float', possible loss of data
-D:\University_Subject\Game_Assignment_Framework_also_inside\Game.cpp(286,57): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-D:\University_Subject\Game_Assignment_Framework_also_inside\Game.cpp(287,59): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-D:\University_Subject\Game_Assignment_Framework_also_inside\Game.cpp(291,60): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-D:\University_Subject\Game_Assignment_Framework_also_inside\Game.cpp(292,62): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-D:\University_Subject\Game_Assignment_Framework_also_inside\Game.cpp(337,61): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-D:\University_Subject\Game_Assignment_Framework_also_inside\Game.cpp(338,63): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-D:\University_Subject\Game_Assignment_Framework_also_inside\Game.cpp(342,64): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-D:\University_Subject\Game_Assignment_Framework_also_inside\Game.cpp(343,66): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(476,82): warning C4244: 'argument': conversion from '_Ty' to 'float', possible loss of data
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(476,82): warning C4244:         with
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(476,82): warning C4244:         [
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(476,82): warning C4244:             _Ty=int
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(476,82): warning C4244:         ]
-  (compiling source file 'Game.cpp')
-      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(476,82):
-      the template instantiation context (the oldest one first) is
-          D:\University_Subject\Game_Assignment_Framework_also_inside\Game.cpp(158,18):
-          see reference to function template instantiation 'std::shared_ptr<SquareSprite> std::make_shared<SquareSprite,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,RECT,D3DCOLOR,int,bool,int,int,int,int,int,int,int>(std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,RECT &&,D3DCOLOR &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
-          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\memory(2913,46):
-          see reference to function template instantiation 'std::_Ref_count_obj2<SquareSprite>::_Ref_count_obj2<_Ty,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,tagRECT,unsigned long,int,bool,int,int,int,int,int,int,int>(_Ty &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,tagRECT &&,unsigned long &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
->>>>>>> b5a11a6ab44e2f13942c1ac8691290e8d2a53b32
-          with
-          [
-              _Ty=std::shared_ptr<Texture>
-          ]
-<<<<<<< HEAD
-  	C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(2062,18):
-  	see reference to function template instantiation 'void std::_Construct_in_place<_Ty,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,tagRECT,unsigned long,int,bool,int,int,int,int,int,int,int>(_Ty &,std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,tagRECT &&,unsigned long &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&) noexcept(false)' being compiled
-=======
-          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\memory(2100,18):
-          see reference to function template instantiation 'void std::_Construct_in_place<_Ty,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,tagRECT,unsigned long,int,bool,int,int,int,int,int,int,int>(_Ty &,std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,tagRECT &&,unsigned long &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&) noexcept(false)' being compiled
->>>>>>> b5a11a6ab44e2f13942c1ac8691290e8d2a53b32
-          with
-          [
-              _Ty=SquareSprite
-          ]
-  
-<<<<<<< HEAD
-  Game2.cpp
   D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
 C:\Users\choon\source\repos\GP_Assignment\Game2.cpp(42,30): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
 C:\Users\choon\source\repos\GP_Assignment\Game2.cpp(48,30): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
@@ -98,65 +35,7 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.3351
   	C:\Users\choon\source\repos\GP_Assignment\Game2.cpp(54,18):
   	see reference to function template instantiation 'std::unique_ptr<SquareSprite,std::default_delete<SquareSprite>> std::make_unique<SquareSprite,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,RECT,D3DCOLOR,int,bool,int,int,int,int,int,int,int,0>(std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,RECT &&,D3DCOLOR &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
   
-  Game2Data.cpp
-  Game2UI.cpp
-  GameObject.cpp
-  GameOver.cpp
-  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-  GameOverData.cpp
-  GameOverUI.cpp
-  Graphics.cpp
-  InteractableObject.cpp
-  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-C:\Users\choon\source\repos\GP_Assignment\InteractableObject.cpp(33,21): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
-C:\Users\choon\source\repos\GP_Assignment\InteractableObject.cpp(82,25): warning C4305: 'argument': truncation from 'double' to 'FLOAT'
-  Level1Data.cpp
-  MainMenuData.cpp
-  Program.cpp
-  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-  Input.cpp
-  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-  Generating Code...
-  Compiling...
   Level1.cpp
   D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-  main.cpp
-  MainMenu.cpp
-  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-C:\Users\choon\source\repos\GP_Assignment\MainMenu.cpp(16,22): warning C4305: 'argument': truncation from 'double' to 'FLOAT'
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(3434,56): warning C4244: 'argument': conversion from '_Ty' to 'float', possible loss of data
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(3434,56): warning C4244:         with
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(3434,56): warning C4244:         [
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(3434,56): warning C4244:             _Ty=int
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(3434,56): warning C4244:         ]
-  (compiling source file 'MainMenu.cpp')
-  C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(3434,56):
-  the template instantiation context (the oldest one first) is
-  	C:\Users\choon\source\repos\GP_Assignment\MainMenu.cpp(13,23):
-  	see reference to function template instantiation 'std::unique_ptr<SquareSprite,std::default_delete<SquareSprite>> std::make_unique<SquareSprite,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,RECT,D3DCOLOR,int,bool,int,int,int,int,int,int,int,0>(std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,RECT &&,D3DCOLOR &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
-  
-  MainMenuUI.cpp
-  Player.cpp
-  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-C:\Users\choon\source\repos\GP_Assignment\Player.cpp(14,16): warning C4305: '=': truncation from 'double' to 'float'
-  Scene.cpp
-  SoundManager.cpp
-  Sprite.cpp
-C:\Users\choon\source\repos\GP_Assignment\Sprite.cpp(38,36): warning C4244: '=': conversion from 'LONG' to 'float', possible loss of data
-C:\Users\choon\source\repos\GP_Assignment\Sprite.cpp(39,38): warning C4244: '=': conversion from 'LONG' to 'float', possible loss of data
-  SquareSprite.cpp
-C:\Users\choon\source\repos\GP_Assignment\SquareSprite.cpp(6,27): warning C4244: '=': conversion from 'const FLOAT' to 'LONG', possible loss of data
-C:\Users\choon\source\repos\GP_Assignment\SquareSprite.cpp(7,26): warning C4244: '=': conversion from 'const FLOAT' to 'LONG', possible loss of data
-C:\Users\choon\source\repos\GP_Assignment\SquareSprite.cpp(8,31): warning C4244: '=': conversion from 'FLOAT' to 'LONG', possible loss of data
-C:\Users\choon\source\repos\GP_Assignment\SquareSprite.cpp(9,32): warning C4244: '=': conversion from 'FLOAT' to 'LONG', possible loss of data
-  GameWnd.cpp
-  UI.cpp
-  Generating Code...
-  GP_Assignment.vcxproj -> C:\Users\choon\source\repos\GP_Assignment\Debug\GP_Assignment.exe
-=======
   Level1Data.cpp
-  Level1.cpp
-  C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
   Generating Code...
-  GP_Assignment.vcxproj -> D:\University_Subject\Game_Assignment_Framework_also_inside\Debug\GP_Assignment.exe
->>>>>>> b5a11a6ab44e2f13942c1ac8691290e8d2a53b32
