@@ -13,6 +13,7 @@ void Level1::Init() {
             gameObjects[i] = std::move(obj);
         }
     }
+
 }
 
 void Level1::Update(int framesToUpdate) {

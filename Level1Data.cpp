@@ -7,12 +7,64 @@ GameObjectData level1GameObjectData[LEVEL1_OBJ_COUNT] = {
       GameObjectData::Type::Player, true, GameObjectData::RenderType::Vertical,
       GameObjectData::SpriteType::Circle, true, {}, true, {}, true, {}
     },
+    //Rocks
+    {
+        "Assets/The_Rock.png",128,1024,{100,100/*To do:put random*/}, {/*Todo: put random*/1,1}
+        ,D3DCOLOR_ARGB(255,255,255,255),1.0f,true,0,1,1,8,1,1,1,GameObjectData::Type::Enermy,
+        true,GameObjectData::RenderType::Vertical
+        ,GameObjectData::SpriteType::Circle,true,{},true,{},true,{}
 
-    // player 2
-    /*{ "Assets/spaceship.png", 64, 64, {400,400}, {1,1},
-      D3DCOLOR_ARGB(255,255,255,255), 1.0f, true, 0, 4, 2, 2, 1, 1, 2,
-      GameObjectData::Type::Player, true, GameObjectData::RenderType::Vertical,
-      GameObjectData::SpriteType::Circle, true, {0,0} }*/
+    }
 };
 
+UIComponentData level1UIComponentData[LEVEL1_UI_COUNT] = {
+    //HP
+    {
+        {/*topleftbottomright */ 50,0,500,300},"HP:",
+        DT_LEFT | DT_VCENTER,D3DCOLOR_XRGB(255, 255, 255),-1,Graphics::FontType::Body,true
+    },
+    //Time
+    {
+        { 50,0,500,300 },"Time:",
+         DT_LEFT | DT_VCENTER,D3DCOLOR_XRGB(255, 255, 255),-1,Graphics::FontType::Body,true
+    }
+
+};
+
+UIComponentData panelUIData[PANEL_UI_COUNT] = {
+    {
+        {0, 0, 1296, 500},
+        "Pause",
+        DT_LEFT | DT_VCENTER,
+        D3DCOLOR_XRGB(255, 255, 255), -1, // chLength
+        Graphics::FontType::Title, false
+    },
+    // button 1: Resume
+    {   {0, 0, 200, 50},
+        "Resume",
+        DT_LEFT | DT_VCENTER,
+        D3DCOLOR_XRGB(222, 0, 0), -1,
+        Graphics::FontType::Button, false,
+        200, 50, true,
+        {0, 0, 200, 50}, "Assets/ButtonBG.jpg",
+        {350.0f, 354.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
+        UIComponentData::ButtonEvent::None,
+        true,
+        {}
+    },
+    // button 2: Main Menu
+    {   {0, 0, 200, 50},
+        "Main Menu",
+        DT_LEFT | DT_VCENTER,
+        D3DCOLOR_XRGB(222, 0, 0), -1,
+        Graphics::FontType::Button, false,
+        200, 50, true,
+        {0, 0, 200, 50}, "Assets/whiteBg.png",
+        {750.0f, 394.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
+        UIComponentData::ButtonEvent::MainMenu,
+        true,
+        {}
+    }
+
+};
 
