@@ -1,0 +1,135 @@
+﻿  ArrowCursor.cpp
+  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+  Button.cpp
+  CircleSprite.cpp
+  Cursor.cpp
+C:\Users\choon\source\repos\GP_Assignment\CircleSprite.cpp(38,37): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\CircleSprite.cpp(39,39): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\CircleSprite.cpp(45,36): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
+  Environment.cpp
+  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+  Game.cpp
+  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+C:\Users\choon\source\repos\GP_Assignment\Game.cpp(253,27): warning C4244: 'initializing': conversion from 'LONG' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Game.cpp(254,28): warning C4244: 'initializing': conversion from 'LONG' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Game.cpp(265,57): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Game.cpp(266,59): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Game.cpp(270,60): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Game.cpp(271,62): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Game.cpp(314,61): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Game.cpp(315,63): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Game.cpp(320,64): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Game.cpp(321,66): warning C4244: 'argument': conversion from 'LONG' to 'float', possible loss of data
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\xutility(255,82): warning C4244: 'argument': conversion from '_Ty' to 'float', possible loss of data
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\xutility(255,82): warning C4244:         with
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\xutility(255,82): warning C4244:         [
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\xutility(255,82): warning C4244:             _Ty=int
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\xutility(255,82): warning C4244:         ]
+  (compiling source file 'Game.cpp')
+  C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\xutility(255,82):
+  the template instantiation context (the oldest one first) is
+  	C:\Users\choon\source\repos\GP_Assignment\Game.cpp(154,18):
+  	see reference to function template instantiation 'std::shared_ptr<SquareSprite> std::make_shared<SquareSprite,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,RECT,D3DCOLOR,int,bool,int,int,int,int,int,int,int>(std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,RECT &&,D3DCOLOR &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
+  	C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(2738,46):
+  	see reference to function template instantiation 'std::_Ref_count_obj2<SquareSprite>::_Ref_count_obj2<_Ty,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,tagRECT,unsigned long,int,bool,int,int,int,int,int,int,int>(_Ty &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,tagRECT &&,unsigned long &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
+          with
+          [
+              _Ty=std::shared_ptr<Texture>
+          ]
+  	C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(2062,18):
+  	see reference to function template instantiation 'void std::_Construct_in_place<_Ty,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,tagRECT,unsigned long,int,bool,int,int,int,int,int,int,int>(_Ty &,std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,tagRECT &&,unsigned long &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&) noexcept(false)' being compiled
+          with
+          [
+              _Ty=SquareSprite
+          ]
+  
+  Game2.cpp
+  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+  Game2Data.cpp
+  GameObject.cpp
+  Graphics.cpp
+  InteractableObject.cpp
+  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+C:\Users\choon\source\repos\GP_Assignment\InteractableObject.cpp(24,25): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\InteractableObject.cpp(51,21): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+  Level1Data.cpp
+  MainMenuData.cpp
+  Program.cpp
+  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+  Input.cpp
+  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+  Label.cpp
+  Level1.cpp
+  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+  main.cpp
+  MainMenu.cpp
+  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+C:\Users\choon\source\repos\GP_Assignment\MainMenu.cpp(15,22): warning C4305: 'argument': truncation from 'double' to 'FLOAT'
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(3434,56): warning C4244: 'argument': conversion from '_Ty' to 'float', possible loss of data
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(3434,56): warning C4244:         with
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(3434,56): warning C4244:         [
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(3434,56): warning C4244:             _Ty=int
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(3434,56): warning C4244:         ]
+  (compiling source file 'MainMenu.cpp')
+  C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include\memory(3434,56):
+  the template instantiation context (the oldest one first) is
+  	C:\Users\choon\source\repos\GP_Assignment\MainMenu.cpp(12,23):
+  	see reference to function template instantiation 'std::unique_ptr<SquareSprite,std::default_delete<SquareSprite>> std::make_unique<SquareSprite,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,RECT,D3DCOLOR,int,bool,int,int,int,int,int,int,int,0>(std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,RECT &&,D3DCOLOR &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
+  
+  MainMenuUI.cpp
+  Generating Code...
+  Compiling...
+  Player.cpp
+  D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+C:\Users\choon\source\repos\GP_Assignment\Player.cpp(14,16): warning C4305: '=': truncation from 'double' to 'float'
+  Scene.cpp
+  SoundManager.cpp
+  Sprite.cpp
+C:\Users\choon\source\repos\GP_Assignment\Sprite.cpp(38,36): warning C4244: '=': conversion from 'LONG' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Sprite.cpp(39,38): warning C4244: '=': conversion from 'LONG' to 'float', possible loss of data
+  SquareSprite.cpp
+C:\Users\choon\source\repos\GP_Assignment\SquareSprite.cpp(6,27): warning C4244: '=': conversion from 'const FLOAT' to 'LONG', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\SquareSprite.cpp(7,26): warning C4244: '=': conversion from 'const FLOAT' to 'LONG', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\SquareSprite.cpp(8,31): warning C4244: '=': conversion from 'FLOAT' to 'LONG', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\SquareSprite.cpp(9,32): warning C4244: '=': conversion from 'FLOAT' to 'LONG', possible loss of data
+  Text.cpp
+  Texture.cpp
+  Timer.cpp
+C:\Users\choon\source\repos\GP_Assignment\Timer.cpp(12,50): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Timer.cpp(20,54): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Timer.cpp(23,57): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+C:\Users\choon\source\repos\GP_Assignment\Timer.cpp(35,63): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+  GameWnd.cpp
+  UI.cpp
+  UIComponent.cpp
+  Generating Code...
+Graphics.obj : error LNK2019: unresolved external symbol Direct3DCreate9 referenced in function "bool __cdecl `anonymous namespace'::InitDirect3D(void)" (?InitDirect3D@?A0x22539d23@@YA_NXZ)
+Graphics.obj : error LNK2019: unresolved external symbol D3DXCreateSprite referenced in function "bool __cdecl `anonymous namespace'::InitSpriteBrush(void)" (?InitSpriteBrush@?A0x22539d23@@YA_NXZ)
+Graphics.obj : error LNK2019: unresolved external symbol D3DXCreateFontA referenced in function "bool __cdecl `anonymous namespace'::InitFontBrush(void)" (?InitFontBrush@?A0x22539d23@@YA_NXZ)
+Graphics.obj : error LNK2019: unresolved external symbol D3DXCreateLine referenced in function "bool __cdecl `anonymous namespace'::InitLineBrush(void)" (?InitLineBrush@?A0x22539d23@@YA_NXZ)
+Input.obj : error LNK2019: unresolved external symbol DirectInput8Create referenced in function "bool __cdecl `anonymous namespace'::InitDirectInput(void)" (?InitDirectInput@?A0x45bc49db@@YA_NXZ)
+Input.obj : error LNK2001: unresolved external symbol IID_IDirectInput8A
+Input.obj : error LNK2001: unresolved external symbol GUID_SysMouse
+Input.obj : error LNK2001: unresolved external symbol GUID_SysKeyboard
+Input.obj : error LNK2001: unresolved external symbol c_dfDIMouse
+Input.obj : error LNK2001: unresolved external symbol c_dfDIKeyboard
+SoundManager.obj : error LNK2019: unresolved external symbol FMOD_System_Create referenced in function "enum FMOD_RESULT __cdecl FMOD::System_Create(class FMOD::System * *,unsigned int)" (?System_Create@FMOD@@YA?AW4FMOD_RESULT@@PEAPEAVSystem@1@I@Z)
+SoundManager.obj : error LNK2019: unresolved external symbol "public: enum FMOD_RESULT __cdecl FMOD::System::release(void)" (?release@System@FMOD@@QEAA?AW4FMOD_RESULT@@XZ) referenced in function "public: __cdecl SoundManager::~SoundManager(void)" (??1SoundManager@@QEAA@XZ)
+SoundManager.obj : error LNK2019: unresolved external symbol "public: enum FMOD_RESULT __cdecl FMOD::System::init(int,unsigned int,void *)" (?init@System@FMOD@@QEAA?AW4FMOD_RESULT@@HIPEAX@Z) referenced in function "public: void __cdecl SoundManager::InitializeAudio(void)" (?InitializeAudio@SoundManager@@QEAAXXZ)
+SoundManager.obj : error LNK2019: unresolved external symbol "public: enum FMOD_RESULT __cdecl FMOD::System::close(void)" (?close@System@FMOD@@QEAA?AW4FMOD_RESULT@@XZ) referenced in function "public: __cdecl SoundManager::~SoundManager(void)" (??1SoundManager@@QEAA@XZ)
+SoundManager.obj : error LNK2019: unresolved external symbol "public: enum FMOD_RESULT __cdecl FMOD::System::update(void)" (?update@System@FMOD@@QEAA?AW4FMOD_RESULT@@XZ) referenced in function "public: void __cdecl SoundManager::UpdateSounds(void)" (?UpdateSounds@SoundManager@@QEAAXXZ)
+SoundManager.obj : error LNK2019: unresolved external symbol "public: enum FMOD_RESULT __cdecl FMOD::System::createSound(char const *,unsigned int,struct FMOD_CREATESOUNDEXINFO *,class FMOD::Sound * *)" (?createSound@System@FMOD@@QEAA?AW4FMOD_RESULT@@PEBDIPEAUFMOD_CREATESOUNDEXINFO@@PEAPEAVSound@2@@Z) referenced in function "public: void __cdecl SoundManager::LoadSounds(void)" (?LoadSounds@SoundManager@@QEAAXXZ)
+SoundManager.obj : error LNK2019: unresolved external symbol "public: enum FMOD_RESULT __cdecl FMOD::System::createStream(char const *,unsigned int,struct FMOD_CREATESOUNDEXINFO *,class FMOD::Sound * *)" (?createStream@System@FMOD@@QEAA?AW4FMOD_RESULT@@PEBDIPEAUFMOD_CREATESOUNDEXINFO@@PEAPEAVSound@2@@Z) referenced in function "public: void __cdecl SoundManager::LoadSounds(void)" (?LoadSounds@SoundManager@@QEAAXXZ)
+SoundManager.obj : error LNK2019: unresolved external symbol "public: enum FMOD_RESULT __cdecl FMOD::System::playSound(class FMOD::Sound *,class FMOD::ChannelGroup *,bool,class FMOD::Channel * *)" (?playSound@System@FMOD@@QEAA?AW4FMOD_RESULT@@PEAVSound@2@PEAVChannelGroup@2@_NPEAPEAVChannel@2@@Z) referenced in function "public: void __cdecl SoundManager::PlayBGM(void)" (?PlayBGM@SoundManager@@QEAAXXZ)
+SoundManager.obj : error LNK2019: unresolved external symbol "public: enum FMOD_RESULT __cdecl FMOD::Sound::release(void)" (?release@Sound@FMOD@@QEAA?AW4FMOD_RESULT@@XZ) referenced in function "public: __cdecl SoundManager::~SoundManager(void)" (??1SoundManager@@QEAA@XZ)
+SoundManager.obj : error LNK2019: unresolved external symbol "public: enum FMOD_RESULT __cdecl FMOD::Sound::setMode(unsigned int)" (?setMode@Sound@FMOD@@QEAA?AW4FMOD_RESULT@@I@Z) referenced in function "public: void __cdecl SoundManager::LoadSounds(void)" (?LoadSounds@SoundManager@@QEAAXXZ)
+SoundManager.obj : error LNK2019: unresolved external symbol "public: enum FMOD_RESULT __cdecl FMOD::ChannelControl::stop(void)" (?stop@ChannelControl@FMOD@@QEAA?AW4FMOD_RESULT@@XZ) referenced in function "public: __cdecl SoundManager::~SoundManager(void)" (??1SoundManager@@QEAA@XZ)
+SoundManager.obj : error LNK2019: unresolved external symbol "public: enum FMOD_RESULT __cdecl FMOD::ChannelControl::setVolume(float)" (?setVolume@ChannelControl@FMOD@@QEAA?AW4FMOD_RESULT@@M@Z) referenced in function "public: void __cdecl SoundManager::PlayBGM(void)" (?PlayBGM@SoundManager@@QEAAXXZ)
+Sprite.obj : error LNK2019: unresolved external symbol D3DXMatrixTransformation2D referenced in function "public: void __cdecl Sprite::Load(void)" (?Load@Sprite@@QEAAXXZ)
+Texture.obj : error LNK2019: unresolved external symbol D3DXCreateTextureFromFileExA referenced in function "public: bool __cdecl Texture::Load(void)" (?Load@Texture@@QEAA_NXZ)
+D:\\lib\x86\d3d9.lib : warning LNK4272: library machine type 'x86' conflicts with target machine type 'x64'
+C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\core\lib\x86\fmod_vc.lib : warning LNK4272: library machine type 'x86' conflicts with target machine type 'x64'
+D:\\lib\x86\d3dx9.lib : warning LNK4272: library machine type 'x86' conflicts with target machine type 'x64'
+D:\\lib\x86\dinput8.lib : warning LNK4272: library machine type 'x86' conflicts with target machine type 'x64'
+D:\\lib\x86\dxguid.lib : warning LNK4272: library machine type 'x86' conflicts with target machine type 'x64'
+C:\Users\choon\Source\Repos\GP_Assignment\x64\Debug\GP_Assignment.exe : fatal error LNK1120: 24 unresolved externals
