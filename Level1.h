@@ -2,7 +2,10 @@
 #include <array>
 #include <memory>
 #include "Scene.h"
+#include "Level1UI.h"
 #include "Level1Data.h"
+#include "Enermy.h"
+#include "Player.h"
 
 class UI;
 class Level1 : public Scene {

@@ -2,7 +2,6 @@
 #include "Scene.h"
 #include <array>
 #include <memory>
-#include "Scene.h"
 #include "Game2Data.h"
 #include "InteractableObject.h"
 #include "Game2UI.h"

@@ -1,2 +1,7 @@
+<<<<<<< HEAD
 PlatformToolSet=v143:VCToolArchitecture=Native32Bit:VCToolsVersion=14.39.33519:TargetPlatformVersion=10.0.22621.0:
 Debug|Win32|C:\Users\choon\source\repos\GP_Assignment\|
+=======
+PlatformToolSet=v143:VCToolArchitecture=Native32Bit:VCToolsVersion=14.44.35207:TargetPlatformVersion=10.0.26100.0:
+Debug|Win32|D:\University_Subject\Game_Assignment_Framework_also_inside\|
+>>>>>>> b5a11a6ab44e2f13942c1ac8691290e8d2a53b32
