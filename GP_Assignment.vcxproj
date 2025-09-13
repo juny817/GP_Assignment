@@ -154,7 +154,9 @@
     <ClCompile Include="Graphics.cpp" />
     <ClCompile Include="InteractableObject.cpp" />
     <ClCompile Include="Level1Data.cpp" />
+    <ClCompile Include="Level1UI.cpp" />
     <ClCompile Include="MainMenuData.cpp" />
+    <ClCompile Include="Meteor.cpp" />
     <ClCompile Include="Program.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="Label.cpp" />
@@ -192,7 +194,9 @@
     <ClInclude Include="GameOverUI.h" />
     <ClInclude Include="Graphics.h" />
     <ClInclude Include="InteractableObject.h" />
+    <ClInclude Include="Level1UI.h" />
     <ClInclude Include="MainMenuData.h" />
+    <ClInclude Include="Meteor.h" />
     <ClInclude Include="Program.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="Label.h" />

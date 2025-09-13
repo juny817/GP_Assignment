@@ -16,5 +16,5 @@ public:
     size_t GetPanelComponentCount() const override;
 private:
     std::array<std::unique_ptr<UIComponent>, LEVEL1_UI_COUNT> uiComponents{};
-    std::array<std::unique_ptr<UIComponent>, PANEL_UI_COUNT> panelComponents{};
+    std::array<std::unique_ptr<UIComponent>, PANELLV1_UI_COUNT> panelComponents{};
 };

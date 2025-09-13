@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿  Game.cpp
   D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
   Game2.cpp
@@ -39,3 +40,7 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.3351
   D:\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
   Level1Data.cpp
   Generating Code...
+=======
+﻿  Level1Data.cpp
+  GP_Assignment.vcxproj -> D:\University_Subject\Game_Assignment_Framework_also_inside\Debug\GP_Assignment.exe
+>>>>>>> 8abd4686f97cf73570d0e3163d84719c3c4e46ac
