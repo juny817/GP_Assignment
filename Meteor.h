@@ -48,6 +48,7 @@ public:
     // ---Helper Function: generate Rotation Direction
     Meteor::RotationDir generateDir() const;
     void RespawnMeteor();
+    bool IsOutOfBounds(const D3DXVECTOR2& pos, Sprite* sprite);
 
 private:
     D3DXVECTOR2 force = {};

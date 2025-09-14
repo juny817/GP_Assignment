@@ -26,11 +26,11 @@ void Level1::Init() {
     ui->Init();
 
     for (int i = 1; i <= 5; i++) {
-        auto meteor = AsMeteor(gameObjects[i].get());
-        meteor->SetPower(3);  
+        auto meteor = AsMeteor(gameObjects[i].get()); 
         meteor->SetMass(40);
-        meteor->SetRotationSpeed(1);
-        meteor->SetVelocity({0,10});  
+        int randomInRange = 1 + (rand() % (20 - 1 + 1));
+        meteor->SetRotationSpeed(randomInRange);
+        meteor->SetVelocity({0,(float)randomInRange});  
         if (meteor->GetStatus() == false) {
             meteor->RespawnMeteor();
         }
@@ -134,11 +134,15 @@ void Level1::Update(int framesToUpdate) {
                                 playerObj->SetVelocity(playerVel);
                                 meteor->SetVelocity(meteorVel);
                                 
-                                if (playerPos.y > GameWnd::GetHeight() + playerSprite->GetFrameHeight()) {
-                                    Game::RequestChangeState(Game::GameState::GameOver);
+                                if (playerPos.y - playerSprite->GetFrameHeight() > GameWnd::GetHeight() + playerSprite->GetFrameHeight()) {
+                                    Game::RequestChangeState(Game::GameState::GameOverLevel1);
                                 }
 
                                 hp--;
+
+                                if (hp <= 0) {
+                                    Game::RequestChangeState(Game::GameState::GameOverLevel1);
+                                }
                             }
 
 
@@ -149,14 +153,6 @@ void Level1::Update(int framesToUpdate) {
                             content = "HP: " + std::to_string(hp);
                             component[0]->getText()->SetContent(content.c_str());
                         }
-                    }
-                }
-            }
-
-            for (int i = 1; i <= 5; i++) {
-                if (auto meteor = AsMeteor(gameObjects[i].get())) {
-                    if(meteor->GetStatus() == false) {
-                        meteor->RespawnMeteor();
                     }
                 }
             }
@@ -182,8 +178,8 @@ void Level1::Update(int framesToUpdate) {
                         }
                     }
                 }
-             if (Input::KEYDOWN(Input::diKeys, DIK_K))
-                    Game::RequestChangeState(Game::GameState::GameOverLevel1);;
+             /*if (Input::KEYDOWN(Input::diKeys, DIK_K))
+                    Game::RequestChangeState(Game::GameState::GameOverLevel1);*/
             }
 
             if (Input::KEYDOWN(Input::diKeys, DIK_P))

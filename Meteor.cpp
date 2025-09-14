@@ -7,9 +7,7 @@ Meteor::Meteor(std::shared_ptr<Sprite> sprite, bool active) : GameObject(sprite,
 {
     force = D3DXVECTOR2(0, 0);
     power = 0.0f;
-    mass = 0;
     acceleration = D3DXVECTOR2(0, 0);
-    velocity = D3DXVECTOR2{ 0, 50 };
     rotationDir = generateDir();
 }
 
@@ -20,7 +18,6 @@ void Meteor::Update()
 }
 
 void Meteor::Move() {
-
     auto pos = GetSprite()->GetPosition();
 
     if (rotationDir == RotationDir::LEFT) {
@@ -34,11 +31,8 @@ void Meteor::Move() {
     GetSprite()->SetRotation(D3DXToRadian(angle));
     GetSprite()->SetPosition(pos);
 
-    if (pos.y > GameWnd::GetHeight() + GetSprite()->GetFrameHeight() || 
-        pos.x > GameWnd::GetWidth() + GetSprite()->GetFrameWidth()) {
-        this->SetStatus(false);
-    }
-    else if (pos.x > GameWnd::GetWidth() + GetSprite()->GetFrameWidth()) {
+    if (IsOutOfBounds(pos, GetSprite().get())) {
+        velocity.x = 0;
         this->SetStatus(false);
     }
 }
@@ -87,6 +81,13 @@ void Meteor::Move() {
          GetSprite()->SetPosition({ winWidth / 2.0f, -150.0f });
      }
      SetStatus(true);
+ }
+
+ bool Meteor::IsOutOfBounds(const D3DXVECTOR2& pos, Sprite* sprite)
+ {
+     return (pos.y > GameWnd::GetHeight() - sprite->GetFrameHeight() ||
+         pos.x >= GameWnd::GetWidth() ||
+         pos.x <= 0);
  }
 
 // --- Force ---

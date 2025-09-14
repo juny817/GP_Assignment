@@ -19,7 +19,7 @@ public:
 	void Update(int framesToUpdate) override;
 	std::unique_ptr<GameObject>* GetGameObjects() override;
 	size_t GetGameObjectsCount() const override;
-	UI* GetUI() override;;
+	UI* GetUI() override;
 
 	void Resume();
 	void Pause();
