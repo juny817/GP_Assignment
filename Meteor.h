@@ -48,6 +48,7 @@ public:
     // ---Helper Function: generate Rotation Direction
     Meteor::RotationDir generateDir() const;
 
+
 private:
     D3DXVECTOR2 force = {};
     D3DXVECTOR2 acceleration = {};

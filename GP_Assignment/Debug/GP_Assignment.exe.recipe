@@ -2,11 +2,7 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-<<<<<<< HEAD
-      <FullPath>C:\Users\choon\source\repos\GP_Assignment\Debug\GP_Assignment.exe</FullPath>
-=======
       <FullPath>D:\University_Subject\Game_Assignment_Framework_also_inside\Debug\GP_Assignment.exe</FullPath>
->>>>>>> b5a11a6ab44e2f13942c1ac8691290e8d2a53b32
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

@@ -18,7 +18,7 @@ void Meteor::Update()
 void Meteor::Move() {
 
     auto pos = GetSprite()->GetPosition();
-    pos.y++;
+    
     if (rotationDir == RotationDir::LEFT) {
         angle--;
     }
@@ -29,7 +29,7 @@ void Meteor::Move() {
     GetSprite()->SetPosition(GetSprite()->GetPosition() + velocity);
 
     if (pos.y < -GetSprite()->GetFrameHeight() || pos.y > GameWnd::GetHeight() + GetSprite()->GetFrameHeight()) {
-        this->~Meteor();
+        this->SetStatus(false);
     }
 }
 

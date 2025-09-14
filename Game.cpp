@@ -308,6 +308,9 @@ namespace Game {
         case GameObjectData::Type::Enermy:
             obj = std::make_unique<Enermy>(sprite, data.active);
             break;
+        case GameObjectData::Type::Meteor:
+            obj = std::make_unique<Meteor>(sprite, data.active);
+            break;
         default:
             obj = std::make_unique<Environment>(sprite, data.active);
         }

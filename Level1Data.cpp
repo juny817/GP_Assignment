@@ -9,19 +9,44 @@ GameObjectData level1GameObjectData[LEVEL1_OBJ_COUNT] = {
     },
     //Rocks
     {
-        "Assets/The_Rock.png",128,1024,{100,100/*To do:put random*/}, {/*Todo: put random*/1,1}
-        ,D3DCOLOR_ARGB(255,255,255,255),1.0f,true,0,1,1,8,1,1,1,GameObjectData::Type::Enermy,
+        "Assets/The_Rock.png",128,1024,{0,0}, {/*Todo: put random*/1,1}
+        ,D3DCOLOR_ARGB(255,255,255,255),1.0f,true,0,1,1,8,1,1,1,GameObjectData::Type::Meteor,
         true,GameObjectData::RenderType::Vertical
         ,GameObjectData::SpriteType::Circle,true,{},true,{},true,{}
-
+    },
+    {
+        "Assets/The_Rock.png",128,1024,{0,0}, {1,1}
+        ,D3DCOLOR_ARGB(255,255,255,255),1.0f,true,0,1,1,8,1,1,1,GameObjectData::Type::Meteor,
+        true,GameObjectData::RenderType::Vertical
+        ,GameObjectData::SpriteType::Circle,true,{},true,{},true,{}
+    },
+    {
+        "Assets/The_Rock.png",128,1024,{0,0}, {1,1}
+        ,D3DCOLOR_ARGB(255,255,255,255),1.0f,true,0,1,1,8,1,1,1,GameObjectData::Type::Meteor,
+        true,GameObjectData::RenderType::Vertical
+        ,GameObjectData::SpriteType::Circle,true,{},true,{},true,{}
+    },
+    {
+        "Assets/The_Rock.png",128,1024,{0,0}, {1,1}
+        ,D3DCOLOR_ARGB(255,255,255,255),1.0f,true,0,1,1,8,1,1,1,GameObjectData::Type::Meteor,
+        true,GameObjectData::RenderType::Vertical
+        ,GameObjectData::SpriteType::Circle,true,{},true,{},true,{}
+    },
+    {
+        "Assets/The_Rock.png",128,1024,{0,0}, {1,1}
+        ,D3DCOLOR_ARGB(255,255,255,255),1.0f,true,0,1,1,8,1,1,1,GameObjectData::Type::Meteor,
+        true,GameObjectData::RenderType::Vertical
+        ,GameObjectData::SpriteType::Circle,true,{},true,{},true,{}
     }
+
 };
 
 UIComponentData level1UIData[LEVEL1_UI_COUNT] = {
     //HP
     {
-        {/*topleftbottomright */ 50,0,500,300},"HP:",
+        {50,0,500,200},"HP:",
         DT_LEFT | DT_VCENTER,D3DCOLOR_XRGB(255, 255, 255),-1,Graphics::FontType::Body,true
+     
     },
     //Time
     {
@@ -35,7 +60,7 @@ UIComponentData panelLv1UIData[PANELLV1_UI_COUNT] = {
     {
         {0, 0, 1296, 500},
         "Pause",
-        DT_LEFT | DT_VCENTER,
+        DT_CENTER | DT_VCENTER,
         D3DCOLOR_XRGB(255, 255, 255), -1, // chLength
         Graphics::FontType::Title, false
     },
@@ -47,7 +72,7 @@ UIComponentData panelLv1UIData[PANELLV1_UI_COUNT] = {
         Graphics::FontType::Button, false,
         200, 50, true,
         {0, 0, 200, 50}, "Assets/ButtonBG.jpg",
-        {350.0f, 354.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
+        {10.0f, 354.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
         UIComponentData::ButtonEvent::None,
         true,
         {}
@@ -59,8 +84,8 @@ UIComponentData panelLv1UIData[PANELLV1_UI_COUNT] = {
         D3DCOLOR_XRGB(222, 0, 0), -1,
         Graphics::FontType::Button, false,
         200, 50, true,
-        {0, 0, 200, 50}, "Assets/whiteBg.png",
-        {750.0f, 394.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
+        {0, 0, 200, 50}, "Assets/ButtonBG.jpg",
+        {10.0f, 444.5f}, {1.0f, 1.0f}, {100.0f, 25.0f}, 0.0f, true, 1,
         UIComponentData::ButtonEvent::MainMenu,
         true,
         {}
