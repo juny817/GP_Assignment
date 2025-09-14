@@ -150,7 +150,10 @@
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameOver.cpp" />
     <ClCompile Include="GameOverData.cpp" />
+    <ClCompile Include="GameOverLevel1.cpp" />
+    <ClCompile Include="GameOverLevel1Data.cpp" />
     <ClCompile Include="GameOverUI.cpp" />
+    <ClCompile Include="GameOverUILevel1.cpp" />
     <ClCompile Include="Graphics.cpp" />
     <ClCompile Include="InteractableObject.cpp" />
     <ClCompile Include="Level1Data.cpp" />
@@ -191,7 +194,10 @@
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="GameOver.h" />
     <ClInclude Include="GameOverData.h" />
+    <ClInclude Include="GameOverLevel1.h" />
+    <ClInclude Include="GameOverLevel1Data.h" />
     <ClInclude Include="GameOverUI.h" />
+    <ClInclude Include="GameOverUILevel1.h" />
     <ClInclude Include="Graphics.h" />
     <ClInclude Include="InteractableObject.h" />
     <ClInclude Include="Level1UI.h" />

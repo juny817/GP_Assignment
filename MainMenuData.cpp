@@ -4,14 +4,14 @@
 UIComponentData mainMenuUIData[MAINMENU_UI_COUNT] = {
     // Game Title
     {   {0, 0, 1296, 300}, 
-        "2 in 1 Game Pack: Space Cleaner + Slime Out !",
+        "2 in 1 Game Pack: Space Dodger + Slime Out !",
         DT_CENTER | DT_VCENTER, 
         D3DCOLOR_XRGB(255, 255, 255), -1, // chLength
         Graphics::FontType::Title, true
     },
     // button 1: Game 1
     {   {0, 0, 250, 50},
-        "Space Cleaner",
+        "Space Dodger",
         DT_CENTER | DT_VCENTER,
         D3DCOLOR_XRGB(222, 0, 0),
         -1,

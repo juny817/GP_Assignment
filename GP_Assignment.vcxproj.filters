@@ -51,11 +51,11 @@
     <Filter Include="Game\Scenes\GameOver">
       <UniqueIdentifier>{cfd70948-d249-49cd-9aab-ea18c292fa67}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Game\Scenes\SpaceCleaner">
-      <UniqueIdentifier>{920c3c83-813e-46d9-93f4-e17b90604597}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Game\Scenes\MainMenu">
       <UniqueIdentifier>{3a47f143-2029-43e1-bd79-98facbb02aca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Scenes\SpaceDodger">
+      <UniqueIdentifier>{920c3c83-813e-46d9-93f4-e17b90604597}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -141,7 +141,7 @@
       <Filter>Game\Scenes\GameOver</Filter>
     </ClCompile>
     <ClCompile Include="Level1.cpp">
-      <Filter>Game\Scenes\SpaceCleaner</Filter>
+      <Filter>Game\Scenes\SpaceDodger</Filter>
     </ClCompile>
     <ClCompile Include="MainMenu.cpp">
       <Filter>Game\Scenes\MainMenu</Filter>
@@ -162,16 +162,25 @@
       <Filter>Game\Scenes\GameOver</Filter>
     </ClCompile>
     <ClCompile Include="Level1Data.cpp">
-      <Filter>Game\Scenes\SpaceCleaner</Filter>
+      <Filter>Game\Scenes\SpaceDodger</Filter>
     </ClCompile>
     <ClCompile Include="MainMenuData.cpp">
       <Filter>Game\Scenes\MainMenu</Filter>
     </ClCompile>
     <ClCompile Include="Level1UI.cpp">
-      <Filter>Game\Scenes\SpaceCleaner</Filter>
+      <Filter>Game\Scenes\SpaceDodger</Filter>
     </ClCompile>
     <ClCompile Include="Meteor.cpp">
       <Filter>Game\GameObjects\Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="GameOverLevel1.cpp">
+      <Filter>Game\Scenes\SpaceDodger</Filter>
+    </ClCompile>
+    <ClCompile Include="GameOverLevel1Data.cpp">
+      <Filter>Game\Scenes\SpaceDodger</Filter>
+    </ClCompile>
+    <ClCompile Include="GameOverUILevel1.cpp">
+      <Filter>Game\Scenes\SpaceDodger</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -260,7 +269,7 @@
       <Filter>Game\Scenes\GameOver</Filter>
     </ClInclude>
     <ClInclude Include="Level1.h">
-      <Filter>Game\Scenes\SpaceCleaner</Filter>
+      <Filter>Game\Scenes\SpaceDodger</Filter>
     </ClInclude>
     <ClInclude Include="MainMenu.h">
       <Filter>Game\Scenes\MainMenu</Filter>
@@ -281,16 +290,25 @@
       <Filter>Game\Scenes\GameOver</Filter>
     </ClInclude>
     <ClInclude Include="Level1Data.h">
-      <Filter>Game\Scenes\SpaceCleaner</Filter>
+      <Filter>Game\Scenes\SpaceDodger</Filter>
     </ClInclude>
     <ClInclude Include="MainMenuData.h">
       <Filter>Game\Scenes\MainMenu</Filter>
     </ClInclude>
     <ClInclude Include="Level1UI.h">
-      <Filter>Game\Scenes\SpaceCleaner</Filter>
+      <Filter>Game\Scenes\SpaceDodger</Filter>
     </ClInclude>
     <ClInclude Include="Meteor.h">
       <Filter>Game\GameObjects\Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="GameOverLevel1.h">
+      <Filter>Game\Scenes\SpaceDodger</Filter>
+    </ClInclude>
+    <ClInclude Include="GameOverLevel1Data.h">
+      <Filter>Game\Scenes\SpaceDodger</Filter>
+    </ClInclude>
+    <ClInclude Include="GameOverUILevel1.h">
+      <Filter>Game\Scenes\SpaceDodger</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

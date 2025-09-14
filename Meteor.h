@@ -49,7 +49,6 @@ public:
     Meteor::RotationDir generateDir() const;
     void RespawnMeteor();
 
-
 private:
     D3DXVECTOR2 force = {};
     D3DXVECTOR2 acceleration = {};

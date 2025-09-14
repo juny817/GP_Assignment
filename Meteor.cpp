@@ -34,7 +34,8 @@ void Meteor::Move() {
     GetSprite()->SetRotation(D3DXToRadian(angle));
     GetSprite()->SetPosition(pos);
 
-    if (pos.y > GameWnd::GetHeight() + GetSprite()->GetFrameHeight()) {
+    if (pos.y > GameWnd::GetHeight() + GetSprite()->GetFrameHeight() || 
+        pos.x > GameWnd::GetWidth() + GetSprite()->GetFrameWidth()) {
         this->SetStatus(false);
     }
 }

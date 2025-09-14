@@ -29,12 +29,10 @@ private:
 	std::unique_ptr<Level1UI> ui = std::make_unique<Level1UI>();
 	std::shared_ptr<Texture> rockTexture;
 
-	int hp = 200;
-	float countdownTime = 2.0f;
-	DWORD startTime;
+	int hp = 35;
+	float countdownTime = 0.0f;
 	bool pause = false;
-	DWORD lastTime = 0;
-	
+	float deltaTime = Game::GetDeltaTime();
 
 };
 

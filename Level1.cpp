@@ -26,10 +26,10 @@ void Level1::Init() {
 
     for (int i = 1; i <= 5; i++) {
         auto meteor = AsMeteor(gameObjects[i].get());
-        meteor->SetPower(1);  
+        meteor->SetPower(1);
         meteor->SetMass(2);
         meteor->SetRotationSpeed(1);
-        meteor->SetVelocity({0,1});  
+        meteor->SetVelocity({0,10});  
         if (meteor->GetStatus() == false) {
             meteor->RespawnMeteor();
         }
@@ -78,14 +78,6 @@ void Level1::Update(int framesToUpdate) {
                 }
             }
 
-            for (int i = 1; i <= 5; i++) {
-                if (auto meteor = AsMeteor(gameObjects[i].get())) {
-                    if(meteor->GetStatus() == false) {
-                        meteor->RespawnMeteor();
-                    }
-                }
-            }
-
             if (auto playerObj = AsPlayer(gameObjects[0].get())){
 
                 auto component = ui->GetUIComponents();
@@ -93,7 +85,25 @@ void Level1::Update(int framesToUpdate) {
 
                 content = "HP: " + std::to_string(hp);
                 component[0]->getText()->SetContent(content.c_str());
+
+                if (countdownTime >= 0.0f) {
+                    countdownTime += deltaTime;
+                    int seconds = static_cast<int>(countdownTime);
+                    content = "Time: " + std::to_string(seconds);
+                    component[1]->getText()->SetContent(content.c_str());
+
+                    for (int i = 1; i <= 5; i++) {
+                        if (auto meteor = AsMeteor(gameObjects[i].get())) {
+                            if (meteor->GetStatus() == false) {
+                                meteor->RespawnMeteor();
+                            }
+                        }
+                    }
+                }
+             if (Input::KEYDOWN(Input::diKeys, DIK_K))
+                    Game::RequestChangeState(Game::GameState::GameOverLevel1);;
             }
+
             if (Input::KEYDOWN(Input::diKeys, DIK_P))
             {
                 Pause();

@@ -19,7 +19,8 @@ namespace Game {
         MainMenu,
         Level1,
         Game2,
-        GameOver
+        GameOver,
+        GameOverLevel1
     };
 
     enum class FrameDirection {

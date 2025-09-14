@@ -6,6 +6,7 @@
 #include "Level1.h"
 #include "Game2.h"
 #include "GameOver.h"
+#include "GameOverLevel1.h"
 
 #include "SoundManager.h"
 
@@ -30,6 +31,7 @@
 #include "Cursor.h"
 #include "ArrowCursor.h"
 #include "GameWnd.h"
+
 
 namespace {
     // private
@@ -148,6 +150,7 @@ namespace Game {
         RegisterScene(GameState::Level1, []() { return std::make_unique<Level1>(); });
         RegisterScene(GameState::Game2, []() { return std::make_unique<Game2>(); });
         RegisterScene(GameState::GameOver, []() { return std::make_unique<GameOver>(); });
+        RegisterScene(GameState::GameOverLevel1, []() { return std::make_unique<GameOverLevel1>(); });
 
         sceneStack.push(std::make_unique<MainMenu>());
         sceneStack.top()->Init();
