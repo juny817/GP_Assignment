@@ -12,31 +12,31 @@ GameObjectData level1GameObjectData[LEVEL1_OBJ_COUNT] = {
         "Assets/The_Rock.png",1024,128,{50,0}, {/*Todo: put random*/1,1}
         ,D3DCOLOR_ARGB(255,255,255,255),1.0f,true,0,1,1,8,1,1,1,GameObjectData::Type::Meteor,
         false,GameObjectData::RenderType::Horizontal
-        ,GameObjectData::SpriteType::Circle,true,{},true,{},false,{0,0,16,128}
+        ,GameObjectData::SpriteType::Circle,true,{},true,{},false,{24,24,105,100}
     },
     {
         "Assets/The_Rock.png",1024,128,{70,0}, {1,1}
         ,D3DCOLOR_ARGB(255,255,255,255),1.0f,true,0,1,1,8,1,1,1,GameObjectData::Type::Meteor,
         false,GameObjectData::RenderType::Horizontal
-        ,GameObjectData::SpriteType::Circle,true,{},true,{},false,{0,0,16,128}
+        ,GameObjectData::SpriteType::Circle,true,{},true,{},false,{24,24,105,100}
     },
     {
         "Assets/The_Rock.png",1024,128,{80,0}, {1,1}
         ,D3DCOLOR_ARGB(255,255,255,255),1.0f,true,0,1,1,8,1,1,1,GameObjectData::Type::Meteor,
         false,GameObjectData::RenderType::Horizontal
-        ,GameObjectData::SpriteType::Circle,true,{},true,{},false,{0,0,16,128}
+        ,GameObjectData::SpriteType::Circle,true,{},true,{},false,{24,24,105,100}
     },
     {
         "Assets/The_Rock.png",1024,128,{100,0}, {1,1}
         ,D3DCOLOR_ARGB(255,255,255,255),1.0f,true,0,1,1,8,1,1,1,GameObjectData::Type::Meteor,
         false,GameObjectData::RenderType::Horizontal
-        ,GameObjectData::SpriteType::Circle,true,{},true,{},false,{0,0,16,128}
+        ,GameObjectData::SpriteType::Circle,true,{},true,{},false,{24,24,105,100}
     },
     {
         "Assets/The_Rock.png",1024,128,{120,0}, {1,1}
         ,D3DCOLOR_ARGB(255,255,255,255),1.0f,true,0,1,1,8,1,1,1,GameObjectData::Type::Meteor,
         false,GameObjectData::RenderType::Horizontal
-        ,GameObjectData::SpriteType::Circle,true,{},true,{},false,{0,0,16,128}
+        ,GameObjectData::SpriteType::Circle,true,{},true,{},false,{24,24,105,100}
     }
 
 };

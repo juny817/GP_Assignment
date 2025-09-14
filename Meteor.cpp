@@ -22,19 +22,22 @@ void Meteor::Update()
 void Meteor::Move() {
 
     auto pos = GetSprite()->GetPosition();
-    
+
     if (rotationDir == RotationDir::LEFT) {
         angle -= rotationSpeed;
     }
     else if (rotationDir == RotationDir::RIGHT) {
         angle += rotationSpeed;
     }
-    
+
     pos += velocity;
     GetSprite()->SetRotation(D3DXToRadian(angle));
     GetSprite()->SetPosition(pos);
 
     if (pos.y > GameWnd::GetHeight() + GetSprite()->GetFrameHeight()) {
+        this->SetStatus(false);
+    }
+    else if (pos.x > GameWnd::GetWidth() + GetSprite()->GetFrameWidth()) {
         this->SetStatus(false);
     }
 }

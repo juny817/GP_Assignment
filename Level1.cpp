@@ -12,6 +12,7 @@
 #include "Button.h"
 #include "Texture.h"
 #include "SoundManager.h"
+#include "cmath"
 
 void Level1::Init() {
     
@@ -26,10 +27,10 @@ void Level1::Init() {
 
     for (int i = 1; i <= 5; i++) {
         auto meteor = AsMeteor(gameObjects[i].get());
-        meteor->SetPower(1);  
-        meteor->SetMass(2);
+        meteor->SetPower(3);  
+        meteor->SetMass(40);
         meteor->SetRotationSpeed(1);
-        meteor->SetVelocity({0,1});  
+        meteor->SetVelocity({0,10});  
         if (meteor->GetStatus() == false) {
             meteor->RespawnMeteor();
         }
@@ -76,6 +77,80 @@ void Level1::Update(int framesToUpdate) {
                 if (obj && obj->GetStatus()) {
                     obj->Update();
                 }
+
+                for (int i = 1; i <= 5; i++) {
+                    if (auto meteor = AsMeteor(gameObjects[i].get())) {
+                        auto meteorSprite = AsCircleSprite(meteor->GetSprite());
+                        float meteorWidth = meteorSprite->GetSpriteWidth();
+                        float meteorHeight = meteorSprite->GetSpriteHeight();
+                        D3DXVECTOR2 center = { meteorWidth / 2.0f, meteorHeight / 2.0f };
+                        meteorSprite->SetCenter(center);
+
+                        if (meteor->GetStatus() == false) {
+                            meteor->RespawnMeteor();
+                        }
+
+                        if (auto playerObj = AsPlayer(gameObjects[0].get())) {
+                            auto playerSprite = AsCircleSprite(playerObj->GetSprite());
+                            if (playerSprite->CollisionDetector(*meteorSprite)) {
+                                D3DXVECTOR2 playerPos = playerSprite->GetPosition();
+                                D3DXVECTOR2 meteorPos = meteorSprite->GetPosition();
+                                D3DXVECTOR2 playerVel = playerObj->GetVelocity();
+                                D3DXVECTOR2 meteorVel = meteor->GetVelocity();
+                                D3DXVECTOR2 normalMtToPlayer = meteorPos - playerPos;
+                                float distanceMtToPly = sqrt(normalMtToPlayer.x * normalMtToPlayer.x + normalMtToPlayer.y * normalMtToPlayer.y);
+
+                                if (distanceMtToPly > 0.0f) {
+                                    normalMtToPlayer.x /= distanceMtToPly;
+                                    normalMtToPlayer.y /= distanceMtToPly;
+                                }
+                                else {
+                                    normalMtToPlayer = D3DXVECTOR2(1.0f, 0.0f);
+                                }
+
+                                float overlap = (playerSprite->GetRadius() + meteorSprite->GetRadius()) - distanceMtToPly;
+                                if (overlap > 0) {
+                                    D3DXVECTOR2 separation = normalMtToPlayer * (overlap * 0.5f);
+                                    playerPos -= separation;
+                                    meteorPos += separation;
+                                    playerSprite->SetPosition(playerPos);
+                                    meteorSprite->SetPosition(meteorPos);
+                                }
+                                
+                                D3DXVECTOR2 relativeVelMtToPly = meteorVel - playerVel;
+                                float velAlongNorMtToPly = D3DXVec2Dot(&relativeVelMtToPly, &normalMtToPlayer);
+
+                                if (velAlongNorMtToPly > 0) {
+                                    continue;
+                                }
+
+                                float restitution = 0.5f;
+                                float impulseScalar = -(1 + restitution) * velAlongNorMtToPly / (1 / playerObj->GetMass() + 1 / meteor->GetMass());
+                                D3DXVECTOR2 impulse = impulseScalar * normalMtToPlayer;
+
+                                playerVel -= impulse / playerObj->GetMass();
+                                meteorVel += impulse / meteor->GetMass();
+
+                                playerObj->SetVelocity(playerVel);
+                                meteor->SetVelocity(meteorVel);
+                                
+                                if (playerPos.y > GameWnd::GetHeight() + playerSprite->GetFrameHeight()) {
+                                    Game::RequestChangeState(Game::GameState::GameOver);
+                                }
+
+                                hp--;
+                            }
+
+
+
+                            auto component = ui->GetUIComponents();
+                            std::string content = "";
+
+                            content = "HP: " + std::to_string(hp);
+                            component[0]->getText()->SetContent(content.c_str());
+                        }
+                    }
+                }
             }
 
             for (int i = 1; i <= 5; i++) {
@@ -87,7 +162,6 @@ void Level1::Update(int framesToUpdate) {
             }
 
             if (auto playerObj = AsPlayer(gameObjects[0].get())){
-
                 auto component = ui->GetUIComponents();
                 std::string content = "";
 
