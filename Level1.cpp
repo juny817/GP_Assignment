@@ -26,7 +26,13 @@ void Level1::Init() {
 
     for (int i = 1; i <= 5; i++) {
         auto meteor = AsMeteor(gameObjects[i].get());
-        meteor->SetPower(3);
+        meteor->SetPower(1);  
+        meteor->SetMass(2);
+        meteor->SetRotationSpeed(1);
+        meteor->SetVelocity({0,1});  
+        if (meteor->GetStatus() == false) {
+            meteor->RespawnMeteor();
+        }
     }
 
     auto components = ui->GetPanelComponents();
@@ -74,12 +80,20 @@ void Level1::Update(int framesToUpdate) {
 
             for (int i = 1; i <= 5; i++) {
                 if (auto meteor = AsMeteor(gameObjects[i].get())) {
-                    if (meteor->GetStatus() == false) {
-                        SpawnMeteor(i);
+                    if(meteor->GetStatus() == false) {
+                        meteor->RespawnMeteor();
                     }
                 }
             }
 
+            if (auto playerObj = AsPlayer(gameObjects[0].get())){
+
+                auto component = ui->GetUIComponents();
+                std::string content = "";
+
+                content = "HP: " + std::to_string(hp);
+                component[0]->getText()->SetContent(content.c_str());
+            }
             if (Input::KEYDOWN(Input::diKeys, DIK_P))
             {
                 Pause();
@@ -122,25 +136,6 @@ size_t Level1::GetGameObjectsCount() const {
 
 UI* Level1::GetUI() {
     return ui.get();
-}
-
-void Level1::SpawnMeteor(int index)
-{
-    int winWidth = GameWnd::GetWidth();
-
-    if (auto meteor = AsMeteor(gameObjects[index].get()))
-    {
-        if (!meteor->GetStatus()) {
-
-
-            int frameWidth = meteor->GetSprite()->GetFrameWidth();
-
-            int randomX = rand() % (winWidth - frameWidth);
-            meteor->GetSprite()->SetPosition({ (float)randomX, 0.0f });
-
-            meteor->SetStatus(true);
-        }
-    }
 }
 
 void Level1::Resume() {

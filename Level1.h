@@ -19,8 +19,7 @@ public:
 	void Update(int framesToUpdate) override;
 	std::unique_ptr<GameObject>* GetGameObjects() override;
 	size_t GetGameObjectsCount() const override;
-	UI* GetUI() override;
-	void SpawnMeteor(int);
+	UI* GetUI() override;;
 
 	void Resume();
 	void Pause();
@@ -30,10 +29,13 @@ private:
 	std::unique_ptr<Level1UI> ui = std::make_unique<Level1UI>();
 	std::shared_ptr<Texture> rockTexture;
 
-	int hp;
-	int countdownTime = 120;
+	int hp = 200;
+	float countdownTime = 2.0f;
 	DWORD startTime;
 	bool pause = false;
+	DWORD lastTime = 0;
+	
+
 };
 
 inline Meteor* AsMeteor(GameObject* obj) {

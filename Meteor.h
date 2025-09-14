@@ -47,6 +47,7 @@ public:
 
     // ---Helper Function: generate Rotation Direction
     Meteor::RotationDir generateDir() const;
+    void RespawnMeteor();
 
 
 private:

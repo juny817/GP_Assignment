@@ -5,14 +5,18 @@
 
 Meteor::Meteor(std::shared_ptr<Sprite> sprite, bool active) : GameObject(sprite, active) 
 {
+    force = D3DXVECTOR2(0, 0);
     power = 0.0f;
-    velocity = { 0, power };
+    mass = 0;
+    acceleration = D3DXVECTOR2(0, 0);
+    velocity = D3DXVECTOR2{ 0, 50 };
     rotationDir = generateDir();
 }
 
 void Meteor::Update()
 {
     Move();
+    GetSprite()->Update();
 }
 
 void Meteor::Move() {
@@ -20,15 +24,17 @@ void Meteor::Move() {
     auto pos = GetSprite()->GetPosition();
     
     if (rotationDir == RotationDir::LEFT) {
-        angle--;
+        angle -= rotationSpeed;
     }
     else if (rotationDir == RotationDir::RIGHT) {
-        angle++;
+        angle += rotationSpeed;
     }
+    
+    pos += velocity;
     GetSprite()->SetRotation(D3DXToRadian(angle));
-    GetSprite()->SetPosition(GetSprite()->GetPosition() + velocity);
+    GetSprite()->SetPosition(pos);
 
-    if (pos.y < -GetSprite()->GetFrameHeight() || pos.y > GameWnd::GetHeight() + GetSprite()->GetFrameHeight()) {
+    if (pos.y > GameWnd::GetHeight() + GetSprite()->GetFrameHeight()) {
         this->SetStatus(false);
     }
 }
@@ -51,6 +57,34 @@ void Meteor::Move() {
 
     return rotDir;
 }
+
+ void Meteor::RespawnMeteor()
+ {
+     int winWidth = GameWnd::GetWidth();
+     int winHeight = GameWnd::GetHeight();
+
+     int randomX = 0;
+     if (!GetStatus()) {
+         float frameWidth = GetSprite()->GetFrameWidth();
+         float frameHeight = GetSprite()->GetFrameHeight();
+
+         if (frameWidth > 0 && frameWidth < winWidth) {
+             randomX = rand() % (int)(winWidth - frameWidth);
+         }
+         else {
+             randomX = winWidth / 2;
+         }
+
+         float startY = -frameHeight - 50.0f;
+
+         GetSprite()->SetPosition({ (float)randomX, startY });
+     }
+     else {
+         GetSprite()->SetPosition({ winWidth / 2.0f, -150.0f });
+     }
+     SetStatus(true);
+ }
+
 // --- Force ---
 const D3DXVECTOR2& Meteor::GetForce() const { return force; }
 void Meteor::SetForce(const D3DXVECTOR2& f) { force = f; }
@@ -66,8 +100,8 @@ void Meteor::SetVelocity(const D3DXVECTOR2& v) { velocity = v; }
 // --- Power ---
 float Meteor::GetPower() const { return power; }
 void Meteor::SetPower(float p) {
-    power = p * 2;
-    velocity.y = -fabs(power);
+    power = p;
+    velocity.y = fabs(power);  // Use power directly, not multiplied by 2
 }
 
 // --- Mass ---

@@ -1,4 +1,14 @@
 ﻿  Level1.cpp
   C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\include\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
-D:\University_Subject\Game_Assignment_Framework_also_inside\Level1.cpp(30,5): error C2143: syntax error: missing ';' before '}'
-D:\University_Subject\Game_Assignment_Framework_also_inside\Level1.cpp(136,28): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\memory(3630,56): warning C4244: 'argument': conversion from '_Ty' to 'float', possible loss of data
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\memory(3630,56): warning C4244:         with
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\memory(3630,56): warning C4244:         [
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\memory(3630,56): warning C4244:             _Ty=int
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\memory(3630,56): warning C4244:         ]
+  (compiling source file 'Level1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\memory(3630,56):
+      the template instantiation context (the oldest one first) is
+          D:\University_Subject\Game_Assignment_Framework_also_inside\Level1.cpp(55,18):
+          see reference to function template instantiation 'std::unique_ptr<SquareSprite,std::default_delete<SquareSprite>> std::make_unique<SquareSprite,std::shared_ptr<Texture>,D3DXVECTOR2,D3DXVECTOR2,D3DXVECTOR2,RECT,D3DCOLOR,int,bool,int,int,int,int,int,int,int,0>(std::shared_ptr<Texture> &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,D3DXVECTOR2 &&,RECT &&,D3DCOLOR &&,int &&,bool &&,int &&,int &&,int &&,int &&,int &&,int &&,int &&)' being compiled
+  
+  GP_Assignment.vcxproj -> D:\University_Subject\Game_Assignment_Framework_also_inside\Debug\GP_Assignment.exe
